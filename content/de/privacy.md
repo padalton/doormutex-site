@@ -1,13 +1,13 @@
 ---
 title: Datenschutzerklärung
 slug: datenschutz
-description: Wie doormutex.org mit deinen Daten umgeht – keine Cookies, kein Tracking – und wie die doormutex-Software Google-Kalender-Daten nutzt.
+description: Wie doormutex.org mit deinen Daten umgeht – keine Cookies, kein Tracking – und wie die DoorMutex-Software Google-Kalender-Daten nutzt.
 menus:
   footer:
     weight: 20
 ---
 
-Diese Erklärung hat zwei Teile: [diese Website](#website) und [die Nutzung von Google-Nutzerdaten durch die doormutex-Software](#google).
+Diese Erklärung hat zwei Teile: [diese Website](#website) und [die Nutzung von Google-Nutzerdaten durch die DoorMutex-Software](#google).
 
 **Verantwortlicher:** {{< legal "name" >}}, {{< legal "place" >}}, Österreich – {{< legal "email" >}}
 
@@ -25,7 +25,7 @@ Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert; Übermittlung
 
 ### Weiterleitung der Google-Anmeldung {#relay}
 
-Die Seite `https://doormutex.org/oauth/` hilft dir, ein Google-Konto mit deinem eigenen doormutex-Hub zu verbinden. Hubs laufen meist unter einer Adresse im Heimnetz, zu der Google nicht zurückleiten kann. Deshalb schickt Google die Anmeldung an diese Seite, und ihr Skript übergibt sie an deinen Hub – in deinem Browser.
+Die Seite `https://doormutex.org/oauth/` hilft dir, ein Google-Konto mit deinem eigenen DoorMutex-Hub zu verbinden. Hubs laufen meist unter einer Adresse im Heimnetz, zu der Google nicht zurückleiten kann. Deshalb schickt Google die Anmeldung an diese Seite, und ihr Skript übergibt sie an deinen Hub – in deinem Browser.
 
 - **Was verarbeitet wird:** Googles Antwort kommt in der Adresse der Seite an – ein einmaliger Autorisierungscode und ein zufälliger `state`-Wert, oder ein Fehler wie „Zugriff verweigert“. Wie jede aufgerufene Adresse sieht Cloudflare sie als Teil der Anfrage (siehe [Hosting](#hosting)). Die Seite gibt nur Code, State und einen Fehler an die Hub-Adresse weiter, die du bestätigt hast. Außer dich zu Google und weiter zu deinem Hub zu führen, sendet das Skript nichts – insbesondere nichts an uns.
 - **Warum der Code anderen nichts nützt:** Für sich allein gibt der Code keinen Zugriff. Um ihn gegen Zugriff einzutauschen, braucht es den PKCE-Verifier und das Client-Secret, die nur dein Hub hat; außerdem gilt der Code nur einmal und nur wenige Minuten.
@@ -39,9 +39,9 @@ Links, zum Beispiel auf GitHub, sind einfache Links. Erst wenn du einem folgst, 
 
 Wenn du uns schreibst, verwenden wir deine Adresse und Nachricht nur, um dir zu antworten, und löschen sie, wenn die Unterhaltung erledigt ist – außer das Gesetz verlangt, sie aufzubewahren.
 
-## Die doormutex-Software und Google-Nutzerdaten {#google}
+## Die DoorMutex-Software und Google-Nutzerdaten {#google}
 
-doormutex ist Software, die du selbst betreibst, auf deiner eigenen Hardware zu Hause (dem „Hub“). Wenn du ein Google-Konto für kalenderbasierte Regeln verbindest, liest der Hub deinen Google Kalender, um zu entscheiden, welche Farbe die Ampel zeigt.
+DoorMutex ist Software, die du selbst betreibst, auf deiner eigenen Hardware zu Hause (dem „Hub“). Wenn du ein Google-Konto für kalenderbasierte Regeln verbindest, liest der Hub deinen Google Kalender, um zu entscheiden, welche Farbe die Ampel zeigt.
 
 ### Worauf zugegriffen wird
 
@@ -60,7 +60,7 @@ Die Daten dienen einem einzigen Zweck: den Zustand deiner Ampel zu berechnen (zu
 
 ### Wohin es geht
 
-Nirgendwohin. Die Daten bleiben auf deinem Hub in deinem eigenen Netzwerk. Das doormutex-Projekt betreibt keinen Server, der Google-Nutzerdaten empfängt, und die Betreuer des Projekts sehen sie nie. Die Daten werden nicht verkauft, nicht an Dritte weitergegeben, nicht für Werbung verwendet und nicht zum Training von KI- oder Machine-Learning-Modellen genutzt. Kein Mensch liest sie.
+Nirgendwohin. Die Daten bleiben auf deinem Hub in deinem eigenen Netzwerk. Das DoorMutex-Projekt betreibt keinen Server, der Google-Nutzerdaten empfängt, und die Betreuer des Projekts sehen sie nie. Die Daten werden nicht verkauft, nicht an Dritte weitergegeben, nicht für Werbung verwendet und nicht zum Training von KI- oder Machine-Learning-Modellen genutzt. Kein Mensch liest sie.
 
 ### Speicherung und Sicherheit
 
@@ -73,9 +73,9 @@ Das Anmeldetoken von Google wird auf deinem Hub gespeichert, verschlüsselt mit 
 
 ### Eingeschränkte Nutzung (Limited Use)
 
-doormutex's use and transfer of information received from Google APIs to any other app will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
+DoorMutex's use and transfer of information received from Google APIs to any other app will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
 
-Auf Deutsch: Die Nutzung und Weitergabe von Informationen, die doormutex von Google-APIs erhält, an andere Apps hält sich an die Google API Services User Data Policy, einschließlich der Anforderungen zur eingeschränkten Nutzung (Limited Use).
+Auf Deutsch: Die Nutzung und Weitergabe von Informationen, die DoorMutex von Google-APIs erhält, an andere Apps hält sich an die Google API Services User Data Policy, einschließlich der Anforderungen zur eingeschränkten Nutzung (Limited Use).
 
 ## Deine Rechte
 

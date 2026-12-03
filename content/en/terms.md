@@ -1,18 +1,18 @@
 ---
 title: Terms of service
-description: Terms for using doormutex.org and the open-source doormutex software, including its Google sign-in.
+description: Terms for using doormutex.org and the open-source DoorMutex software, including its Google sign-in.
 menus:
   footer:
     weight: 30
 ---
 
-doormutex is a non-commercial open-source project of a private person. These terms cover this website and the doormutex software – the hub, its apps and its sign-in with Google.
+DoorMutex is a non-commercial open-source project of a private person. These terms cover this website and the DoorMutex software – the hub, its apps and its sign-in with Google.
 
 **Provider:** {{< legal "name" >}}, {{< legal "place" >}}, Austria – {{< legal "email" >}}
 
-## What doormutex is
+## What DoorMutex is
 
-doormutex is software and open hardware that you build and run yourself, on your own devices and in your own network. The project operates **no online service**: there are no user accounts at doormutex, nothing to subscribe to and nothing to pay. Using the website and the software is free of charge.
+DoorMutex is software and open hardware that you build and run yourself, on your own devices and in your own network. The project operates **no online service**: there are no user accounts at DoorMutex, nothing to subscribe to and nothing to pay. Using the website and the software is free of charge.
 
 ## Licences
 
@@ -28,7 +28,7 @@ You decide where and how you install the software and build the hardware, and yo
 
 - Keep your hub, its tokens and its network access secure.
 - Build and operate the hardware with care. It uses lithium-ion cells (18650); follow the instructions, use a protected cell and charger, and never leave a damaged cell in use.
-- doormutex shows whether you can be disturbed. It is a convenience, not a safety device – don't rely on it in situations where a wrong colour could cause harm.
+- DoorMutex shows whether you can be disturbed. It is a convenience, not a safety device – don't rely on it in situations where a wrong colour could cause harm.
 
 ## No warranty
 

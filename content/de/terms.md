@@ -1,19 +1,19 @@
 ---
 title: Nutzungsbedingungen
 slug: nutzungsbedingungen
-description: Bedingungen für die Nutzung von doormutex.org und der Open-Source-Software doormutex, einschließlich der Anmeldung mit Google.
+description: Bedingungen für die Nutzung von doormutex.org und der Open-Source-Software DoorMutex, einschließlich der Anmeldung mit Google.
 menus:
   footer:
     weight: 30
 ---
 
-doormutex ist ein nicht kommerzielles Open-Source-Projekt einer Privatperson. Diese Bedingungen gelten für diese Website und für die doormutex-Software – den Hub, seine Apps und die Anmeldung mit Google.
+DoorMutex ist ein nicht kommerzielles Open-Source-Projekt einer Privatperson. Diese Bedingungen gelten für diese Website und für die DoorMutex-Software – den Hub, seine Apps und die Anmeldung mit Google.
 
 **Anbieter:** {{< legal "name" >}}, {{< legal "place" >}}, Österreich – {{< legal "email" >}}
 
-## Was doormutex ist
+## Was DoorMutex ist
 
-doormutex ist Software und Open Hardware, die du selbst baust und betreibst – auf deinen eigenen Geräten, in deinem eigenen Netzwerk. Das Projekt betreibt **keinen Online-Dienst**: Es gibt keine Benutzerkonten bei doormutex, nichts zu abonnieren und nichts zu bezahlen. Website und Software sind kostenlos.
+DoorMutex ist Software und Open Hardware, die du selbst baust und betreibst – auf deinen eigenen Geräten, in deinem eigenen Netzwerk. Das Projekt betreibt **keinen Online-Dienst**: Es gibt keine Benutzerkonten bei DoorMutex, nichts zu abonnieren und nichts zu bezahlen. Website und Software sind kostenlos.
 
 ## Lizenzen
 
@@ -29,7 +29,7 @@ Du entscheidest, wo und wie du die Software installierst und die Hardware baust,
 
 - Halte deinen Hub, seine Tokens und seinen Netzwerkzugang sicher.
 - Baue und betreibe die Hardware sorgfältig. Sie nutzt Lithium-Ionen-Zellen (18650); halte dich an die Anleitung, verwende eine geschützte Zelle und ein passendes Ladegerät und nimm beschädigte Zellen sofort außer Betrieb.
-- doormutex zeigt, ob du gestört werden kannst. Es ist eine Bequemlichkeit, keine Sicherheitseinrichtung – verlass dich nicht darauf, wo eine falsche Farbe Schaden anrichten könnte.
+- DoorMutex zeigt, ob du gestört werden kannst. Es ist eine Bequemlichkeit, keine Sicherheitseinrichtung – verlass dich nicht darauf, wo eine falsche Farbe Schaden anrichten könnte.
 
 ## Keine Gewährleistung
 

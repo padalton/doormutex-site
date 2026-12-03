@@ -1,12 +1,12 @@
 ---
 title: Privacy policy
-description: How doormutex.org handles your data – no cookies, no tracking – and how the doormutex software uses Google Calendar data.
+description: How doormutex.org handles your data – no cookies, no tracking – and how the DoorMutex software uses Google Calendar data.
 menus:
   footer:
     weight: 20
 ---
 
-This policy has two parts: [this website](#website) and [the doormutex software's use of Google user data](#google).
+This policy has two parts: [this website](#website) and [the DoorMutex software's use of Google user data](#google).
 
 **Controller:** {{< legal "name" >}}, {{< legal "place" >}}, Austria – {{< legal "email" >}}
 
@@ -24,7 +24,7 @@ Cloudflare is certified under the EU–U.S. Data Privacy Framework, so transfers
 
 ### Google sign-in relay {#relay}
 
-The page `https://doormutex.org/oauth/` helps you connect a Google account to your own doormutex hub. Hubs usually run at a home address that Google can't send you back to, so Google sends the sign-in to this page, and its script hands it to your hub – in your browser.
+The page `https://doormutex.org/oauth/` helps you connect a Google account to your own DoorMutex hub. Hubs usually run at a home address that Google can't send you back to, so Google sends the sign-in to this page, and its script hands it to your hub – in your browser.
 
 - **What it processes:** Google's answer arrives in the page address – a one-time authorization code and a random `state` value, or an error such as "access denied". Like every address you request, Cloudflare sees it as part of the request (see [Hosting](#hosting)). The page passes only the code, the state and an error to the hub address you confirmed. Apart from taking you to Google and on to your hub, the script sends nothing anywhere – in particular nothing to us.
 - **Why the code is of no use to others:** on its own the code gives no access. Exchanging it for access needs the PKCE verifier and the client secret that only your hub has; the code is also valid only once and only for a few minutes.
@@ -38,9 +38,9 @@ Links, for example to GitHub, are plain links. Only when you follow one does the
 
 If you write to us, we use your address and message only to answer you and delete them when the conversation is over, unless the law requires us to keep them.
 
-## The doormutex software and Google user data {#google}
+## The DoorMutex software and Google user data {#google}
 
-doormutex is software that you run yourself, on your own hardware at home (the "hub"). If you connect a Google account to calendar-based rules, the hub reads your Google Calendar to decide which colour the light shows.
+DoorMutex is software that you run yourself, on your own hardware at home (the "hub"). If you connect a Google account to calendar-based rules, the hub reads your Google Calendar to decide which colour the light shows.
 
 ### What is accessed
 
@@ -59,7 +59,7 @@ The data is used for one purpose only: to compute the state of your light (for e
 
 ### Where it goes
 
-Nowhere. The data stays on your hub in your own network. The doormutex project operates no server that receives Google user data, and the project's maintainers never see it. The data is not sold, not shared with third parties, not used for advertising, and not used to train AI or machine-learning models. No human reads it.
+Nowhere. The data stays on your hub in your own network. The DoorMutex project operates no server that receives Google user data, and the project's maintainers never see it. The data is not sold, not shared with third parties, not used for advertising, and not used to train AI or machine-learning models. No human reads it.
 
 ### Storage and security
 
@@ -72,7 +72,7 @@ The sign-in token from Google is stored on your hub, encrypted with AES-256-GCM.
 
 ### Limited Use
 
-doormutex's use and transfer of information received from Google APIs to any other app will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
+DoorMutex's use and transfer of information received from Google APIs to any other app will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
 
 ## Your rights
 

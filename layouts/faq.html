@@ -1,0 +1,11 @@
+{{ define "main" }}
+<article class="wrap prose">
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+  {{- range .Params.questions }}
+  <h2 id="{{ .q | anchorize }}">{{ .q }}</h2>
+  <p>{{ .a | markdownify }}</p>
+  {{- end }}
+  {{ .Content }}
+</article>
+{{ end }}

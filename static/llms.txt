@@ -1,0 +1,26 @@
+# DoorMutex
+
+> DoorMutex is an open-source busy light for the home office, built as a small traffic light: red means do not disturb, yellow means working, green means come in, off means nobody is there. It detects the state on its own – microphone, camera, Google Calendar, working hours, screen lock – and shows it to the family. Software and open hardware, self-hosted, no cloud service.
+
+Status, December 2026: the software (hub with web app, Linux desktop companion, KDE Plasma widget, Stream Deck plugin) runs and has releases; an Android app with home-screen widgets is in a closed test. The light itself (ESP32-C6, 1.54″ e-ink sign, 18650 cell, 3D-printed enclosure) is a prototype: it runs on a breadboard, and the first circuit boards are being manufactured. It is not for sale.
+
+## Website
+
+- [Home](https://doormutex.org/): what the colours mean, how the light decides, privacy
+- [Features](https://doormutex.org/features/): what is detected, how it is controlled, profiles, smart home, how it differs from a busy light
+- [Hardware](https://doormutex.org/hardware/): the light, firmware, breadboard prototype, roadmap
+- [Get started](https://doormutex.org/get-started/): hub, calendar, companion, widget, phones
+- [FAQ](https://doormutex.org/faq/): short answers
+- [Open source](https://doormutex.org/open-source/): licences (Apache-2.0, CERN-OHL-S-2.0, CC BY-SA 4.0), contributing, translating
+- [Privacy policy](https://doormutex.org/privacy/): the website, and how the software uses Google Calendar data
+
+The same pages in German: https://doormutex.org/de/
+
+## Source and documentation
+
+- [Main repository and README](https://github.com/padalton/doormutex): project definition, architecture, API, decision log
+- [Hub](https://github.com/padalton/doormutex/blob/main/hub/README.md): Docker container, rule engine, web app
+- [Google Calendar](https://github.com/padalton/doormutex/blob/main/docs/google-calendar.md): sign-in and what is read
+- [Firmware](https://github.com/padalton/doormutex/blob/main/firmware/README.md), [circuit board](https://github.com/padalton/doormutex/blob/main/hardware/README.md), [enclosure](https://github.com/padalton/doormutex/blob/main/enclosure/README.md)
+- [Android app](https://github.com/padalton/doormutex-android)
+- [Source of this website](https://github.com/padalton/doormutex-site)

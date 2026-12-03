@@ -20,14 +20,14 @@
 
   const TEXT = {
     en: {
-      title: "Google sign-in for your doormutex hub",
+      title: "Google sign-in for your DoorMutex hub",
       about: [
-        "This page relays a Google sign-in to your own doormutex hub. Hubs run at home, usually at an address Google can't send you back to – so Google sends the sign-in here, and this page passes it on to your hub, inside your browser. Nothing is sent to doormutex.org.",
+        "This page relays a Google sign-in to your own DoorMutex hub. Hubs run at home, usually at an address Google can't send you back to – so Google sends the sign-in here, and this page passes it on to your hub, inside your browser. Nothing is sent to doormutex.org.",
         "There is nothing to do here on its own: start the sign-in in your hub's web UI.",
       ],
       docs: "How to connect Google Calendar",
       confirmTitle: "Connect a Google account?",
-      confirm: "Your doormutex hub at {hub} wants to connect a Google account. Google sends the sign-in back to this page, which hands it to your hub – in this browser, nothing goes to doormutex.org.",
+      confirm: "Your DoorMutex hub at {hub} wants to connect a Google account. Google sends the sign-in back to this page, which hands it to your hub – in this browser, nothing goes to doormutex.org.",
       confirmCheck: "Continue only if this is the address of your own hub.",
       continue: "Continue",
       cancel: "Cancel",
@@ -43,14 +43,14 @@
       startAgain: "Then start again in your hub's web UI.",
     },
     de: {
-      title: "Google-Anmeldung für deinen doormutex-Hub",
+      title: "Google-Anmeldung für deinen DoorMutex-Hub",
       about: [
-        "Diese Seite leitet eine Google-Anmeldung an deinen eigenen doormutex-Hub weiter. Hubs laufen bei dir zu Hause, meist unter einer Adresse, zu der Google nicht zurückleiten kann – deshalb schickt Google die Anmeldung hierher, und diese Seite gibt sie in deinem Browser an deinen Hub weiter. An doormutex.org wird nichts gesendet.",
+        "Diese Seite leitet eine Google-Anmeldung an deinen eigenen DoorMutex-Hub weiter. Hubs laufen bei dir zu Hause, meist unter einer Adresse, zu der Google nicht zurückleiten kann – deshalb schickt Google die Anmeldung hierher, und diese Seite gibt sie in deinem Browser an deinen Hub weiter. An doormutex.org wird nichts gesendet.",
         "Für sich allein gibt es hier nichts zu tun: Starte die Anmeldung im Web-UI deines Hubs.",
       ],
       docs: "Anleitung: Google Kalender verbinden (Englisch)",
       confirmTitle: "Google-Konto verbinden?",
-      confirm: "Dein doormutex-Hub unter {hub} möchte ein Google-Konto verbinden. Google schickt die Anmeldung zurück an diese Seite, die sie an deinen Hub übergibt – in diesem Browser, an doormutex.org geht nichts.",
+      confirm: "Dein DoorMutex-Hub unter {hub} möchte ein Google-Konto verbinden. Google schickt die Anmeldung zurück an diese Seite, die sie an deinen Hub übergibt – in diesem Browser, an doormutex.org geht nichts.",
       confirmCheck: "Fahre nur fort, wenn das die Adresse deines eigenen Hubs ist.",
       continue: "Weiter",
       cancel: "Abbrechen",

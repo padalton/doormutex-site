@@ -13,7 +13,7 @@ menus:
 
 **Kontakt:** {{< legal "email" >}}
 
-**Grundlegende Richtung der Website:** Information über das Open-Source-Projekt doormutex – Software, Open Hardware und Dokumentation. Nicht kommerziell.
+**Grundlegende Richtung der Website:** Information über das Open-Source-Projekt DoorMutex – Software, Open Hardware und Dokumentation. Nicht kommerziell.
 
 ## Inhalte und Links
 

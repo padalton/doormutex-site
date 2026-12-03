@@ -8,7 +8,9 @@ Fails when
     (blocked by the CSP),
   - a page has a <script>, except the Google sign-in relay (SCRIPT_PAGES):
     there only external, same-origin scripts with a matching integrity hash
-    and no inline code,
+    and no inline code. Structured data (type="application/ld+json") is a
+    data block, not a script – nothing runs, the CSP has nothing to block –
+    and is allowed everywhere except on the relay, as valid JSON without src,
   - an internal link or anchor points nowhere,
   - the headers from static/_headers (resolved like Cloudflare does: rules in
     file order, values of several rules joined, "!" detaches) don't give every
@@ -22,6 +24,7 @@ Fails when
 
 import base64
 import hashlib
+import json
 import pathlib
 import re
 import sys
@@ -34,6 +37,8 @@ SITE = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "public").resol
 OWN_HOSTS = {"doormutex.org", "www.doormutex.org"}
 # The only pages allowed to run a script (same-origin file with SRI only).
 SCRIPT_PAGES = {"/oauth/index.html"}
+# Structured data: read by search engines, never executed.
+LD_JSON = "application/ld+json"
 # Directives the relay's CSP may add on top of the global one (stricter only).
 RELAY_EXTRA = {"connect-src 'none'", "require-trusted-types-for 'script'"}
 RELAY_HEADERS = {"referrer-policy": "no-referrer", "x-robots-tag": "noindex", "cache-control": "no-store"}
@@ -48,9 +53,10 @@ class Page(HTMLParser):
         self.links: list[str] = []  # followed by the user
         self.ids: set[str] = set()
         self.forbidden: list[str] = []
-        self.scripts: list[dict] = []
+        self.scripts: list[dict] = []  # code
+        self.data_blocks: list[dict] = []  # <script type="application/ld+json">
         self.inline_script = False
-        self._in_script = False
+        self._in_script: dict | None = None
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -59,8 +65,10 @@ class Page(HTMLParser):
         if tag == "style":
             self.forbidden.append(f"<{tag}>")
         if tag == "script":
-            self.scripts.append(a)
-            self._in_script = True
+            a["_text"] = ""
+            is_data = (a.get("type") or "").strip().lower() == LD_JSON
+            (self.data_blocks if is_data else self.scripts).append(a)
+            self._in_script = a
         if any((v or "").strip().lower().startswith("javascript:") for v in a.values()):
             self.forbidden.append(f"<{tag}> with a javascript: URL")
         if "style" in a:
@@ -81,11 +89,13 @@ class Page(HTMLParser):
 
     def handle_endtag(self, tag):
         if tag == "script":
-            self._in_script = False
+            self._in_script = None
 
     def handle_data(self, data):
-        if self._in_script and data.strip():
-            self.inline_script = True
+        if self._in_script is not None:
+            self._in_script["_text"] += data
+            if data.strip() and self._in_script in self.scripts:
+                self.inline_script = True
 
 
 def external(url: str) -> bool:
@@ -132,6 +142,17 @@ for html, p in pages.items():
                 errors.append(f"{rel}: missing script {src}")
             elif sri != "sha256-" + base64.b64encode(hashlib.sha256(t[0].read_bytes()).digest()).decode():
                 errors.append(f"{rel}: script {src} lacks a matching sha256 integrity hash")
+    for block in p.data_blocks:
+        if rel in SCRIPT_PAGES:
+            errors.append(f"{rel}: no structured data on the relay (its CSP sets require-trusted-types-for)")
+        if "src" in block:
+            errors.append(f"{rel}: structured data must be inline, not loaded: {block['src']}")
+        try:
+            data = json.loads(block["_text"])
+            if not isinstance(data, dict) or data.get("@context") != "https://schema.org":
+                errors.append(f"{rel}: structured data without @context https://schema.org")
+        except ValueError as e:
+            errors.append(f"{rel}: structured data is not valid JSON: {e}")
     for url in p.loads:
         if external(url):
             errors.append(f"{rel}: loads from another origin: {url}")

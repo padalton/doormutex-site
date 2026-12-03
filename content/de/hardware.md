@@ -1,32 +1,39 @@
 ---
 title: Hardware
-description: Die doormutex-Ampel – ESP32-C6, drei Kammern, ein 1,54″-E-Ink-Schild, eine 18650-Zelle und ein 3D-gedrucktes Gehäuse. Open Hardware, in Entwicklung.
-lead: Eine Miniatur-Verkehrsampel mit Akku und kleinem E-Ink-Schild. Open Hardware – und noch in Entwicklung.
+description: Die DoorMutex-Ampel – ESP32-C6, drei Kammern, ein 1,54″-E-Ink-Schild, eine 18650-Zelle und ein 3D-gedrucktes Gehäuse. Open Hardware; der Prototyp läuft, die ersten Platinen sind bestellt.
+lead: Eine Miniatur-Verkehrsampel mit Akku und kleinem E-Ink-Schild. Open Hardware – ein laufender Prototyp, die ersten Platinen sind unterwegs.
 menus:
   main:
     weight: 20
 ---
 
-> **In Entwicklung.** Die erste Stufe des Steckbrett-Prototyps läuft: Die Ampel zeigt den Zustand vom Hub mit allen drei Lampen, das E-Ink-Schild und eine Helligkeit, die sich nach dem Raum richtet. Als Nächstes kommt der Akku, dann Platine und Gehäuse. Bis die Ampel fertig ist, kann eine smarte Lampe in Home Assistant einspringen.
+> **In Entwicklung – Stand: Dezember 2026.** Der Steckbrett-Prototyp läuft, über USB und mit einer 18650-Zelle: alle drei Lampen mit dem Zustand vom Hub, das E-Ink-Schild mit Akkustand und eine Helligkeit, die sich nach dem Raum richtet. Die ersten Platinen wurden im November 2026 bestellt und werden gerade gefertigt; das Gehäuse ist um sie herum konstruiert. Bis die Ampel fertig ist, kann eine smarte Lampe in Home Assistant einspringen.
 
-## Der Plan
+## Die Ampel
 
 - **Drei Kammern** – Rot, Gelb und Grün, wie im Straßenverkehr. Einfarbige LEDs, dimmbar, lesbar vom Ende eines langen Gangs.
-- **ESP32-C6** mit WLAN und MQTT. Light Sleep hält die Verbindung, eine Änderung erreicht die Ampel in etwa einer Sekunde.
-- **1,54″-E-Ink-Schild**, 200 × 200 Pixel: bis wann, was als Nächstes kommt, Akku.
-- **18650-Zelle** mit sicherer Ladeelektronik; **USB-C** zum Laden und für Dauerstrom.
-- **3D-gedrucktes Gehäuse** (OpenSCAD) in Form einer Miniatur-Ampel mit Schirmen, dazu eine abnehmbare Halterung – Magnete für Stahlpfosten und Geländer sind geplant.
-- **Platine** in KiCad, bestückt von JLCPCB, Fertigungsdaten aus der CI.
+- **ESP32-C6** mit WLAN und MQTT. Die Verbindung bleibt bestehen, während das Funkmodul zwischen den Beacons schläft; eine Änderung erreicht die Ampel in etwa einer Sekunde.
+- **1,54″-E-Ink-Schild**, 200 × 200 Pixel: bis wann, warum, wann du wieder frei bist, Akku. Der Hub rendert es, die Ampel zeigt es nur an.
+- **18650-Zelle** mit Zellenschutz, Ladeelektronik mit Power-Path und Akkuanzeige; **USB-C** zum Laden und für Dauerstrom.
+- **3D-gedrucktes Gehäuse** (OpenSCAD) in Form einer Miniatur-Ampel mit Schirmen, etwa 45 × 206 × 45 mm, ohne Stützen gedruckt. Ein Magnetfuß und eine Magnet-Seitenplatte halten es an Stahlpfosten, Geländern und Türzargen; eine abnehmbare Wandhalterung ist geplant.
+- **Platine** (PCB v1): 41 × 191,5 mm, vier Lagen, in KiCad entworfen und von JLCPCB bestückt. Sie ist die Rückwand der drei Kammern, die LEDs sitzen direkt hinter den Linsen.
+
+{{< screenshot class="wide" src="images/pcb-v1-front.png" alt="Die Vorderseite der Platine, wie der Fertiger sie rendert, auf der Seite liegend: eine lange schwarze Platine mit einer LED pro Lampe, beschriftet mit 423 Locked, 429 Too Many Requests und 200 OK, dem Lichtsensor am Rand und der Buchse für das E-Ink-Schild" caption="PCB v1, Vorderseite, wie der Fertiger sie rendert – das Antennen-Ende links. Die Lampen sind mit dem beschriftet, was sie in HTTP antworten: 423 Locked, 429 Too Many Requests, 200 OK." >}}
 
 ## Firmware
 
-ESP-IDF in C, gebaut für Akkubetrieb: Die LEDs laufen im Light Sleep weiter, und wenn niemand im Büro ist, schläft die Ampel tief und meldet sich alle paar Minuten. Flashen und WLAN-Einrichtung passieren im Browser (ESP Web Tools und Improv), Updates drahtlos mit automatischem Rollback. Für Aufbauten mit Netzteil gibt es ein ESPHome-Beispiel – bring deine eigene Lampe mit.
+ESP-IDF in C, gebaut für Akkubetrieb. Auf dem Prototyp läuft sie bereits: die Lampen mit den Warnphasen, das E-Ink-Schild, der Lichtsensor, die Akkuanzeige und ein eigenes Gerät in Home Assistant. Fallen Hub oder Netzwerk aus, blinkt die Ampel von selbst gelb, und ein Watchdog bringt sie wieder online.
+
+Noch offen: Tiefschlaf, wenn niemand im Büro ist, Flashen und WLAN-Einrichtung im Browser (ESP Web Tools; die WLAN-Einrichtung mit Improv über USB funktioniert schon) und drahtlose Updates mit automatischem Rollback. Für Aufbauten mit Netzteil gibt es ein ESPHome-Beispiel – ein beliebiger ESP32 mit drei LEDs, dieselben Muster, dieselbe Störungsanzeige.
 
 ## Steckbrett-Prototyp
 
-{{< screenshot src="images/breadboard-v1.jpg" alt="Der Steckbrett-Prototyp: ein ESP32-C6-Board, drei LEDs mit Transistoren, ein kleiner Lichtsensor und das 1,54-Zoll-E-Ink-Schild mit Working until 19:41" caption="Stufe 1 auf dem Steckbrett: Gelb für „arbeite“, und das E-Ink-Schild sagt, bis wann." >}}
+{{< gallery >}}
+{{< screenshot src="images/breadboard-v1.jpg" alt="Der Steckbrett-Prototyp: ein ESP32-C6-Board, drei LEDs mit Transistoren, ein kleiner Lichtsensor und das 1,54-Zoll-E-Ink-Schild mit Working until 19:41" caption="Stufe 1 über USB: Gelb für „arbeite“, und das E-Ink-Schild sagt, bis wann." >}}
+{{< screenshot src="images/breadboard-v2.jpg" alt="Der Steckbrett-Prototyp von oben, betrieben mit einer 18650-Zelle: die grüne Lampe leuchtet, das E-Ink-Schild zeigt Come in until 19:00 und den Akku bei 64 Prozent, daneben Zellenhalter, Schutzmodul, Ladeelektronik und Spannungswandler" caption="Stufe 2 mit einer 18650-Zelle: Grün, „Come in · until 19:00“, Akku bei 64 %." >}}
+{{< /gallery >}}
 
-Stufe 1 läuft über USB (LEDs, E-Ink, Lichtsensor), Stufe 2 mit einer 18650-Zelle (Schutzschaltung, Ladeelektronik, Akkuanzeige).
+Stufe 1 läuft über USB (LEDs, E-Ink, Lichtsensor), Stufe 2 mit einer 18650-Zelle (Schutzschaltung, Ladeelektronik, Akkuanzeige). An der Zelle zieht der Prototyp mit verbundenem WLAN und einer leuchtenden Lampe etwa 10 mA.
 
 {{< video src="/video/wiring.mp4" poster="/video/wiring.jpg" caption="Den Steckbrett-Prototyp in 13 Schritten verdrahten, ohne Ton (englisch). Stufe 2 mit den Standardteilen, einem TP4056-Modul und einem TPS63020 – samt Umlöten der Lötbrücke von 4,2 V auf 3,3 V. Pin-Tabellen und alle Schritte als Text: [docs/wiring.md](https://github.com/padalton/doormutex/blob/main/docs/wiring.md)." >}}
 
@@ -36,9 +43,9 @@ Mit den alternativen Teilen für Stufe 2 bleibt die Verdrahtung gleich, nur die 
 
 ## Fahrplan
 
-1. **Steckbrett-Prototyp:** Firmware, LEDs, E-Ink und Lichtsensor laufen (Stufe 1); als Nächstes Linsentest, Strommessung und Akkubetrieb.
-2. **Platine und Gehäuse v1.**
-3. **Feinschliff:** Akkulaufzeit, E-Ink-Layouts, Web-Flasher, drahtlose Updates.
+1. **Steckbrett-Prototyp** – erledigt: Firmware, LEDs, E-Ink und Lichtsensor über USB, danach Akkubetrieb mit einer 18650-Zelle.
+2. **Platine und Gehäuse v1** – die Platinen sind bestellt und in Fertigung. Danach: Zellenhalter und E-Ink-Buchse von Hand einlöten, das erste Einschalten, die Firmware-Anpassungen für die Platine und das Gehäuse rundherum drucken.
+3. **Feinschliff:** Akkulaufzeit (Tiefschlaf), Web-Flasher, drahtlose Updates.
 4. **Release** – mit OSHWA-Zertifizierung.
 
-Die [Teileliste für das Steckbrett](https://github.com/padalton/doormutex/blob/main/docs/breadboard.md) und alle Hardware-Notizen stehen auf GitHub (englisch).
+Auf GitHub (englisch): die [Teileliste für das Steckbrett](https://github.com/padalton/doormutex/blob/main/docs/breadboard.md), die [Platine](https://github.com/padalton/doormutex/blob/main/hardware/README.md) mit ihrem Review und den Kosten, das [Gehäuse](https://github.com/padalton/doormutex/blob/main/enclosure/README.md) und die [Firmware](https://github.com/padalton/doormutex/blob/main/firmware/README.md).

@@ -12,7 +12,7 @@ menus:
 
 **Contact:** {{< legal "email" >}}
 
-**Basic direction of the website:** information about the open-source project doormutex – software, open hardware and documentation. Non-commercial.
+**Basic direction of the website:** information about the open-source project DoorMutex – software, open hardware and documentation. Non-commercial.
 
 ## Content and links
 
