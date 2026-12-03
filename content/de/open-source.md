@@ -1,6 +1,6 @@
 ---
 title: Open Source
-description: doormutex ist echtes Open Source und Open Hardware – Apache-2.0, CERN-OHL-S-2.0 und CC BY-SA 4.0. Wie du beitragen und übersetzen kannst.
+description: DoorMutex ist echtes Open Source und Open Hardware – Apache-2.0, CERN-OHL-S-2.0 und CC BY-SA 4.0. Wie du beitragen und übersetzen kannst.
 lead: Alles ist offen – Software, Firmware, Platine und Gehäuse.
 menus:
   main:
@@ -19,12 +19,12 @@ Die Lizenz jeder Datei ist im Repository festgehalten und wird mit [REUSE](https
 
 ## Mitmachen
 
-Ideen, Fehlermeldungen und Pull Requests sind auf [GitHub](https://github.com/padalton/doormutex) willkommen. Das README beschreibt das Projekt, seine Entscheidungen und warum sie so gefallen sind.
+Ideen, Fehlermeldungen und Pull Requests sind auf [GitHub](https://github.com/padalton/doormutex) willkommen. Das README beschreibt das Projekt, seine Entscheidungen und warum sie so gefallen sind. Die [Android-App](https://github.com/padalton/doormutex-android) hat ein eigenes Repository.
 
 ## Übersetzen
 
-Englisch zuerst, Deutsch ist dabei. Für deine Sprache brauchst du JSON-Dateien für Web-App und Desktop-Companion und eine `.po`-Datei für das KDE-Widget, ohne zu programmieren. Siehe [TRANSLATING.md](https://github.com/padalton/doormutex/blob/main/TRANSLATING.md).
+Englisch zuerst, Deutsch ist dabei. Für deine Sprache brauchst du JSON-Dateien für Web-App, E-Ink-Schild und Desktop-Companion und eine `.po`-Datei für das KDE-Widget, ohne zu programmieren. Siehe [TRANSLATING.md](https://github.com/padalton/doormutex/blob/main/TRANSLATING.md).
 
 ## Diese Website
 
-Auch der [Quellcode dieser Website](https://github.com/padalton/doormutex-site) ist offen: Code unter Apache-2.0, Texte und Bilder unter CC BY-SA 4.0. Das Ampel-Symbol und die Screenshots stammen aus dem doormutex-Projekt. Die Seite ist statisch, setzt keine Cookies und lädt nichts von anderen Websites. Sie führt kein JavaScript aus – außer auf der Seite, die eine Google-Anmeldung an deinen eigenen Hub weiterleitet, mit einem kleinen Skript von dieser Website.
+Auch der [Quellcode dieser Website](https://github.com/padalton/doormutex-site) ist offen: Code unter Apache-2.0, Texte und Bilder unter CC BY-SA 4.0. Das Ampel-Symbol und die Screenshots stammen aus dem DoorMutex-Projekt. Die Seite ist statisch, setzt keine Cookies und lädt nichts von anderen Websites. Sie führt kein JavaScript aus – außer auf der Seite, die eine Google-Anmeldung an deinen eigenen Hub weiterleitet, mit einem kleinen Skript von dieser Website.

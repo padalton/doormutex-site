@@ -1,15 +1,15 @@
 # doormutex-site
 
-Website of [doormutex](https://github.com/padalton/doormutex) – *a mutex for your door*: an open-source traffic light for the home office.
+Website of [DoorMutex](https://github.com/padalton/doormutex) – *a mutex for your door*: an open-source traffic light for the home office.
 
-A static site built with [Hugo](https://gohugo.io/), English (`/`) and German (`/de/`), to be hosted on Cloudflare Pages at **doormutex.org**.
+A static site built with [Hugo](https://gohugo.io/), English (`/`) and German (`/de/`), hosted on Cloudflare Pages at **[doormutex.org](https://doormutex.org/)**.
 
 ![The home page](docs/home.png)
 
 ## Principles
 
 - **Nothing from other origins.** No web fonts, no CDN, no embeds, no analytics script – the system font stack and files from this repository only. CI fails if a page loads anything from another origin.
-- **No cookies, and JavaScript on one page only.** The traffic-light animation is plain CSS and respects `prefers-reduced-motion`. A strict Content Security Policy (`script-src 'none'`) in [`static/_headers`](static/_headers) enforces it on every page – except the [Google sign-in relay](#google-sign-in-relay) at `/oauth/`, which gets `script-src 'self'` for one fingerprinted script from this repository (with SRI, no inline code, `connect-src 'none'`). CI fails if any other page has a script or the exception grows.
+- **No cookies, and JavaScript on one page only.** The traffic-light animation is plain CSS and respects `prefers-reduced-motion`. A strict Content Security Policy (`script-src 'none'`) in [`static/_headers`](static/_headers) enforces it on every page – except the [Google sign-in relay](#google-sign-in-relay) at `/oauth/`, which gets `script-src 'self'` for one fingerprinted script from this repository (with SRI, no inline code, `connect-src 'none'`). CI fails if any other page has a script or the exception grows. The structured data in every page's head (`<script type="application/ld+json">`) is a data block for search engines: nothing runs, so the policy has nothing to block, and CI checks that it is valid JSON and nothing else.
 - **No cookie banner needed** – there is nothing to consent to. Statistics come only from Cloudflare's server-side traffic analytics.
 - **Own theme** in [`layouts/`](layouts/) and [`assets/css/site.css`](assets/css/site.css): light and dark mode, mobile first, accessible.
 
@@ -22,7 +22,7 @@ content/en/, content/de/         pages (same file name = translation)
 i18n/                            UI strings
 layouts/                         templates, partials, shortcodes
 assets/                          CSS, screenshots, relay script (fingerprinted)
-static/                          _headers (Cloudflare), icon
+static/                          _headers (Cloudflare), icon, social card, llms.txt, videos
 scripts/check_site.py            CI check: origins, inline code, scripts, headers, links
 tests/                           unit tests of the relay script (node --test)
 ```
@@ -40,7 +40,9 @@ node --test tests/oauth.test.mjs                # Node.js 20 or newer
 
 `hugo server` sends the same Content Security Policy as production, so a violation shows up in the browser console. CI checks that both stay in sync.
 
-## Before publishing: legal notice and privacy policy
+## Legal notice, privacy policy and terms
+
+Done for doormutex.org; the steps stay here for anyone who hosts a copy.
 
 1. Fill in `params.legal` in [`config/_default/hugo.toml`](config/_default/hugo.toml) – name, place of residence, e-mail. Until then the legal pages show a yellow placeholder, the build logs a warning, and the production build (`--panicOnWarning`) **refuses to build** – placeholders can't go live by accident.
 2. Read the [legal notice](content/en/legal-notice.md) and the [privacy policy](content/en/privacy.md) (German: [Impressum](content/de/legal-notice.md), [Datenschutzerklärung](content/de/privacy.md)). **They are a starting point written without legal advice** – review them before publishing. They assume a non-commercial site of a private person in Austria (§ 25 MedienG). If the site ever sells something (kits, devices), the E-Commerce Act (§ 5 ECG) and more apply.
@@ -50,7 +52,7 @@ node --test tests/oauth.test.mjs                # Node.js 20 or newer
 
 ## Google sign-in relay
 
-doormutex hubs are self-hosted, usually at a LAN address without public HTTPS, so Google can't redirect to them. Like [my.home-assistant.io](https://my.home-assistant.io/), the page `https://doormutex.org/oauth/` ([`layouts/oauth.html`](layouts/oauth.html), [`assets/js/oauth.js`](assets/js/oauth.js)) relays the sign-in **in the user's browser** – nothing reaches a server of ours apart from the page request itself.
+DoorMutex hubs are self-hosted, usually at a LAN address without public HTTPS, so Google can't redirect to them. Like [my.home-assistant.io](https://my.home-assistant.io/), the page `https://doormutex.org/oauth/` ([`layouts/oauth.html`](layouts/oauth.html), [`assets/js/oauth.js`](assets/js/oauth.js)) relays the sign-in **in the user's browser** – nothing reaches a server of ours apart from the page request itself.
 
 1. **Connect:** the hub's web UI opens `https://doormutex.org/oauth/#hub=<hub base URL>&go=<Google auth URL>` (both `encodeURIComponent`-encoded). The page drops the hash from the address, checks `hub` (http/https, no credentials, query or fragment; normalised to origin + path + `/`) and `go` (`https://accounts.google.com/…` with `redirect_uri` = this page and a non-empty `state`). An unknown hub needs a click on *Continue* first; it is then remembered in `localStorage["doormutex.hub"]`. The page stores `{state, hub, expires}` (10 minutes) in `localStorage["doormutex.pending"]` and goes to `go`.
 2. **Callback:** Google redirects to `/oauth/?state=…&code=…` (or `&error=…`). If the pending sign-in exists, is unexpired and has the same `state`, the page replaces itself with `<hub>#google-login?code=…&state=…` (or `error=…&state=…`) – only these fields, nothing else from Google's answer. The pending sign-in is removed in any case; otherwise the page says that no sign-in is in progress.
@@ -62,7 +64,9 @@ The code alone is useless – the hub exchanges it with its PKCE verifier and cl
 
 ## Google OAuth branding
 
-To publish the OAuth client (*Google Auth Platform*), so that refresh tokens no longer expire after 7 days:
+The project's OAuth client is published, and Google verified it on 2026-12-03 – branding and data access. Google reviewed the home page, the privacy policy's section on Google user data and the terms: if the software's Google access changes (scope, fields, what happens with the data), update those pages first and expect a new review.
+
+The values, for the record and for anyone who publishes a client of their own (*Google Auth Platform*), so that refresh tokens no longer expire after 7 days:
 
 | Field (*Branding*) | Value |
 |---|---|
@@ -72,6 +76,16 @@ To publish the OAuth client (*Google Auth Platform*), so that refresh tokens no 
 | Authorized domain | `doormutex.org` |
 
 The domain must be verified in [Google Search Console](https://search.google.com/search-console) (property type *Domain*, TXT record in the Cloudflare zone) with the same Google account that owns the Cloud project. Then *Audience → Publish app*.
+
+## Being found: search engines, link previews, AI assistants
+
+- **Link previews:** every page carries Open Graph tags and one image, [`static/social-card.png`](static/social-card.png) (1200 × 630). Without them a link shared in a chat or a forum is a bare URL.
+- **Search:** each page has its own title and description; the home page's title comes from `seoTitle` in its front matter. `robots.txt` ([`layouts/robots.txt`](layouts/robots.txt)) allows everything and names the sitemap.
+- **Words people search for:** the pages say "busy light" and "status light" next to "traffic light" (German: "Statuslicht", "Busy Light") – nobody searches for a project name they don't know yet.
+- **AI assistants:** [`static/llms.txt`](static/llms.txt) is a short summary with links, and the [FAQ](content/en/faq.md) answers one question per heading in plain sentences.
+- **Structured data** (schema.org as JSON-LD, [`layouts/_partials/jsonld.html`](layouts/_partials/jsonld.html)): the home page describes the site and the software, the FAQ is a `FAQPage`, every other page a `WebPage` with its breadcrumb. The FAQ's page and its structured data are built from the same list in the front matter (`questions`), so they cannot drift apart.
+- **The name** is written DoorMutex – two words, camel case. Lower case stays where it is an identifier: the domain, repository and package names, commands. The structured data gives `doormutex` as the alternate name.
+- **Keep current:** the home page, the hardware page, the FAQ and `llms.txt` each carry a status with its month ("As of December 2026"). When the project moves, these four change together.
 
 ## Deploy: Cloudflare Pages
 
@@ -106,4 +120,4 @@ Preview deployments on `*.pages.dev` get `X-Robots-Tag: noindex` from `_headers`
 - code (templates, styles, configuration, scripts): [Apache-2.0](LICENSES/Apache-2.0.txt)
 - content (texts, images): [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt)
 
-The traffic-light icon (`static/icon.svg`, Apache-2.0) and the screenshots (`assets/images/`, CC BY-SA 4.0) come from the [doormutex](https://github.com/padalton/doormutex) project.
+The traffic-light icon (`static/icon.svg`, Apache-2.0) and the screenshots (`assets/images/`, CC BY-SA 4.0) come from the [DoorMutex](https://github.com/padalton/doormutex) project.

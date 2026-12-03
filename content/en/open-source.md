@@ -1,6 +1,6 @@
 ---
 title: Open source
-description: doormutex is real open source and open hardware – Apache-2.0, CERN-OHL-S-2.0 and CC BY-SA 4.0. How to contribute and translate.
+description: DoorMutex is real open source and open hardware – Apache-2.0, CERN-OHL-S-2.0 and CC BY-SA 4.0. How to contribute and translate.
 lead: Everything is open – software, firmware, circuit board and enclosure.
 menus:
   main:
@@ -19,12 +19,12 @@ The licence of every file is recorded in the repository and checked with [REUSE]
 
 ## Contribute
 
-Ideas, bug reports and pull requests are welcome on [GitHub](https://github.com/padalton/doormutex). The README describes the project, its decisions and why they were made.
+Ideas, bug reports and pull requests are welcome on [GitHub](https://github.com/padalton/doormutex). The README describes the project, its decisions and why they were made. The [Android app](https://github.com/padalton/doormutex-android) has a repository of its own.
 
 ## Translate
 
-English comes first, German is included. Adding your language takes JSON files for the web app and the desktop companion and a `.po` file for the KDE widget, no programming needed. See [TRANSLATING.md](https://github.com/padalton/doormutex/blob/main/TRANSLATING.md).
+English comes first, German is included. Adding your language takes JSON files for the web app, the e-ink sign and the desktop companion and a `.po` file for the KDE widget, no programming needed. See [TRANSLATING.md](https://github.com/padalton/doormutex/blob/main/TRANSLATING.md).
 
 ## This website
 
-The [source of this website](https://github.com/padalton/doormutex-site) is open too: code under Apache-2.0, texts and images under CC BY-SA 4.0. The traffic-light icon and the screenshots come from the doormutex project. The site is static, sets no cookies and loads nothing from other websites. It runs no JavaScript – except on the page that relays a Google sign-in to your own hub, with a small script from this website.
+The [source of this website](https://github.com/padalton/doormutex-site) is open too: code under Apache-2.0, texts and images under CC BY-SA 4.0. The traffic-light icon and the screenshots come from the DoorMutex project. The site is static, sets no cookies and loads nothing from other websites. It runs no JavaScript – except on the page that relays a Google sign-in to your own hub, with a small script from this website.

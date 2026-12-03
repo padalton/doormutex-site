@@ -1,0 +1,67 @@
+{{- /*
+  Structured data (schema.org, JSON-LD) for search engines and assistants.
+  A data block, not a script: nothing runs, and the CSP (script-src 'none')
+  has nothing to block. Built from the same front matter as the page.
+*/ -}}
+{{- $home := site.Home.Permalink -}}
+{{- $siteID := printf "%s#website" $home -}}
+{{- $description := .Description | default (T "siteDescription") -}}
+{{- $website := dict
+    "@type" "WebSite"
+    "@id" $siteID
+    "url" $home
+    "name" site.Title
+    "alternateName" "doormutex"
+    "description" (T "siteDescription")
+    "inLanguage" site.Language.Lang -}}
+{{- $graph := slice $website -}}
+{{- if .IsHome -}}
+  {{- $graph = $graph | append (dict
+      "@type" "SoftwareApplication"
+      "@id" (printf "%s#software" $home)
+      "name" site.Title
+      "alternateName" "doormutex"
+      "description" $description
+      "url" $home
+      "image" ("social-card.png" | absURL)
+      "applicationCategory" "UtilitiesApplication"
+      "operatingSystem" "Linux"
+      "isAccessibleForFree" true
+      "license" "https://www.apache.org/licenses/LICENSE-2.0"
+      "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "EUR")
+      "sameAs" (slice site.Params.repo)) -}}
+  {{- $graph = $graph | append (dict
+      "@type" "SoftwareSourceCode"
+      "name" site.Title
+      "codeRepository" site.Params.repo
+      "programmingLanguage" (slice "Go" "C")
+      "license" "https://www.apache.org/licenses/LICENSE-2.0"
+      "targetProduct" (dict "@id" (printf "%s#software" $home))) -}}
+{{- else -}}
+  {{- $type := "WebPage" -}}
+  {{- $page := dict
+      "@id" (printf "%s#page" .Permalink)
+      "url" .Permalink
+      "name" .Title
+      "description" $description
+      "inLanguage" site.Language.Lang
+      "isPartOf" (dict "@id" $siteID) -}}
+  {{- with .Params.questions -}}
+    {{- $type = "FAQPage" -}}
+    {{- $entities := slice -}}
+    {{- range . -}}
+      {{- $entities = $entities | append (dict
+          "@type" "Question"
+          "name" .q
+          "acceptedAnswer" (dict "@type" "Answer" "text" (.a | markdownify | plainify | htmlUnescape))) -}}
+    {{- end -}}
+    {{- $page = merge $page (dict "mainEntity" $entities) -}}
+  {{- end -}}
+  {{- $graph = $graph | append (merge $page (dict "@type" $type)) -}}
+  {{- $graph = $graph | append (dict
+      "@type" "BreadcrumbList"
+      "itemListElement" (slice
+        (dict "@type" "ListItem" "position" 1 "name" site.Title "item" $home)
+        (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink))) -}}
+{{- end }}
+  <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
