@@ -27,7 +27,7 @@ If you connect a Google account, your own hub reads your calendar with read-only
 You decide where and how you install the software and build the hardware, and you are responsible for it. In particular:
 
 - Keep your hub, its tokens and its network access secure.
-- Build and operate the hardware with care. It uses lithium-ion cells (18650); follow the instructions, use a protected cell and charger, and never leave a damaged cell in use.
+- Build and operate the hardware with care. It uses a lithium-ion cell (18650): follow the instructions, use only a new cell from a known manufacturer, never run it without the protection circuit the design provides, charge it only with the built-in charger or one made for such cells, and never leave a damaged cell in use.
 - DoorMutex shows whether you can be disturbed. It is a convenience, not a safety device – don't rely on it in situations where a wrong colour could cause harm.
 
 ## No warranty
@@ -46,4 +46,4 @@ These terms may change, for example when the software gains new features. The cu
 
 Austrian law applies, excluding its conflict-of-law rules and the UN Convention on Contracts for the International Sale of Goods. If you are a consumer, the mandatory consumer protection rules of the country you live in still apply.
 
-*Last updated: 16 November 2026*
+*Last updated: 6 December 2026*

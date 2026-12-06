@@ -28,7 +28,7 @@ Verbindest du ein Google-Konto, liest dein eigener Hub deinen Kalender mit Lesez
 Du entscheidest, wo und wie du die Software installierst und die Hardware baust, und du bist dafür verantwortlich. Insbesondere:
 
 - Halte deinen Hub, seine Tokens und seinen Netzwerkzugang sicher.
-- Baue und betreibe die Hardware sorgfältig. Sie nutzt Lithium-Ionen-Zellen (18650); halte dich an die Anleitung, verwende eine geschützte Zelle und ein passendes Ladegerät und nimm beschädigte Zellen sofort außer Betrieb.
+- Baue und betreibe die Hardware sorgfältig. Sie nutzt eine Lithium-Ionen-Zelle (18650): Halte dich an die Anleitung, verwende nur eine neue Zelle eines bekannten Herstellers, betreibe sie nie ohne die vorgesehene Schutzschaltung, lade sie nur mit der vorgesehenen Ladeelektronik oder einem dafür geeigneten Ladegerät und nimm eine beschädigte Zelle sofort außer Betrieb.
 - DoorMutex zeigt, ob du gestört werden kannst. Es ist eine Bequemlichkeit, keine Sicherheitseinrichtung – verlass dich nicht darauf, wo eine falsche Farbe Schaden anrichten könnte.
 
 ## Keine Gewährleistung
@@ -47,4 +47,4 @@ Diese Bedingungen können sich ändern, etwa wenn die Software neue Funktionen b
 
 Es gilt österreichisches Recht unter Ausschluss der Verweisungsnormen und des UN-Kaufrechts. Bist du Verbraucher:in, gelten zusätzlich die zwingenden Verbraucherschutzbestimmungen deines Wohnsitzstaats.
 
-*Stand: 16. November 2026*
+*Stand: 6. Dezember 2026*
