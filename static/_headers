@@ -1,6 +1,7 @@
 # Cloudflare Pages response headers – https://developers.cloudflare.com/pages/configuration/headers/
 # The site loads nothing from other origins and runs no JavaScript – except
-# the Google sign-in relay at /oauth/ (last rule).
+# the firmware installer at /flash/ and the Google sign-in relay at /oauth/
+# (last rules).
 /*
   Content-Security-Policy: default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
@@ -23,7 +24,29 @@
 https://:project.pages.dev/*
   X-Robots-Tag: noindex
 
-# Google sign-in relay: the only page with a script – one same-origin file
+# Firmware installer (English and German): ESP Web Tools from this origin.
+# Its components style themselves with <style> elements and style
+# attributes, hence style-src 'unsafe-inline' – on these two pages only.
+# Web Serial needs no permission here (its default is this origin); WebUSB,
+# off everywhere else, is what Chrome on Android uses instead.
+/flash/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  ! Permissions-Policy
+  Permissions-Policy: accelerometer=(), browsing-topics=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(self)
+/de/flash/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  ! Permissions-Policy
+  Permissions-Policy: accelerometer=(), browsing-topics=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(self)
+
+# The installer's files and the firmware carry their version in the path.
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+/firmware/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Google sign-in relay: the only other page with a script – one same-origin file
 # with SRI, no inline code, no requests (connect-src 'none'). Cloudflare joins
 # the headers of all matching rules, and two CSPs would both be enforced, so
 # every header set here is detached first ("!" only removes what earlier rules

@@ -9,7 +9,7 @@ A static site built with [Hugo](https://gohugo.io/), English (`/`) and German (`
 ## Principles
 
 - **Nothing from other origins.** No web fonts, no CDN, no embeds, no analytics script – the system font stack and files from this repository only. CI fails if a page loads anything from another origin.
-- **No cookies, and JavaScript on one page only.** The traffic-light animation is plain CSS and respects `prefers-reduced-motion`. A strict Content Security Policy (`script-src 'none'`) in [`static/_headers`](static/_headers) enforces it on every page – except the [Google sign-in relay](#google-sign-in-relay) at `/oauth/`, which gets `script-src 'self'` for one fingerprinted script from this repository (with SRI, no inline code, `connect-src 'none'`). CI fails if any other page has a script or the exception grows. The structured data in every page's head (`<script type="application/ld+json">`) is a data block for search engines: nothing runs, so the policy has nothing to block, and CI checks that it is valid JSON and nothing else.
+- **No cookies, and JavaScript on two pages only.** The traffic-light animation is plain CSS and respects `prefers-reduced-motion`. A strict Content Security Policy (`script-src 'none'`) in [`static/_headers`](static/_headers) enforces it on every page – except the [Google sign-in relay](#google-sign-in-relay) at `/oauth/`, which gets `script-src 'self'` for one fingerprinted script from this repository (with SRI, no inline code, `connect-src 'none'`), and the [firmware installer](#firmware-installer) at `/flash/`, which gets `script-src 'self'` and inline styles for ESP Web Tools, served from this repository. CI fails if any other page has a script or an exception grows. The structured data in every page's head (`<script type="application/ld+json">`) is a data block for search engines: nothing runs, so the policy has nothing to block, and CI checks that it is valid JSON and nothing else.
 - **No cookie banner needed** – there is nothing to consent to. Statistics come only from Cloudflare's server-side traffic analytics.
 - **Own theme** in [`layouts/`](layouts/) and [`assets/css/site.css`](assets/css/site.css): light and dark mode, mobile first, accessible.
 
@@ -22,8 +22,11 @@ content/en/, content/de/         pages (same file name = translation)
 i18n/                            UI strings
 layouts/                         templates, partials, shortcodes
 assets/                          CSS, screenshots, relay script (fingerprinted)
+assets/vendor/esp-web-tools/     the firmware installer's files, unchanged from npm
 static/                          _headers (Cloudflare), icon, social card, llms.txt, videos
 scripts/check_site.py            CI check: origins, inline code, scripts, headers, links
+scripts/firmware.py              point the installer at a firmware release
+scripts/vendor_esp_web_tools.sh  fetch another version of the installer
 tests/                           unit tests of the relay script (node --test)
 ```
 
@@ -61,6 +64,16 @@ DoorMutex hubs are self-hosted, usually at a LAN address without public HTTPS, s
 The code alone is useless – the hub exchanges it with its PKCE verifier and client secret. `/oauth/` is English only, not in menus or the sitemap, and is sent with `Referrer-Policy: no-referrer`, `X-Robots-Tag: noindex` and `Cache-Control: no-store`. Its headers come from the last rule in [`static/_headers`](static/_headers): Cloudflare **joins** the headers of all matching rules (two CSPs would both apply and block the script), so that rule first detaches every header it sets with `! Header-Name`.
 
 **Google client:** in the Cloud project (*Google Auth Platform → Clients*) the OAuth client has the type **Web application** with exactly one authorized redirect URI: `https://doormutex.org/oauth/`.
+
+## Firmware installer
+
+`https://doormutex.org/flash/` ([`content/en/flash.md`](content/en/flash.md), [`layouts/flash.html`](layouts/flash.html)) writes the light's firmware over USB from the browser and sets up its Wi-Fi: [ESP Web Tools](https://github.com/esphome/esp-web-tools) with Web Serial, Chrome and Edge only.
+
+- **The installer** is in [`assets/vendor/esp-web-tools/`](assets/vendor/esp-web-tools/), copied unchanged from its npm package by [`scripts/vendor_esp_web_tools.sh`](scripts/vendor_esp_web_tools.sh), with the files' checksums next to them. It is a bundle; `LICENSES.txt` there lists what is in it. The page loads the entry file with SRI, and that file loads the others from the same directory. CI compares the published files with the checksums and fails if one of them names an origin that is not on a short list of links the dialog shows.
+- **The firmware** is not in this repository. Hugo fetches the two merged images (PCB v1, breadboard) from the [release](https://github.com/padalton/doormutex/releases) named in `params.firmware` in [`config/_default/hugo.toml`](config/_default/hugo.toml) while it builds, compares each with the hash noted there – a mismatch stops the build – and publishes them under `/firmware/<version>/` with a manifest per board. They have to come from this origin: a browser may not fetch GitHub's release files from another site.
+- **A new firmware release:** `python3 scripts/firmware.py 0.4.1` writes the version and the hashes from the release's `checksums.txt` into the config. Build, try the installer with a board, commit.
+- **Headers:** `/flash/` and `/de/flash/` get `script-src 'self'`, `style-src 'self' 'unsafe-inline'` (the dialog's components style themselves with `<style>` elements; without it the log console is unreadable) and `usb=(self)`; everything else stays as on the other pages.
+- **To try it locally** `hugo server` is enough: Web Serial works on `localhost`.
 
 ## Google OAuth branding
 
@@ -118,6 +131,7 @@ Preview deployments on `*.pages.dev` get `X-Robots-Tag: noindex` from `_headers`
 [REUSE](https://reuse.software/)-compliant, see [`REUSE.toml`](REUSE.toml):
 
 - code (templates, styles, configuration, scripts): [Apache-2.0](LICENSES/Apache-2.0.txt)
+- the firmware installer in `assets/vendor/esp-web-tools/`: ESP Web Tools (Apache-2.0) with the libraries bundled in it (Apache-2.0, BSD-3-Clause, MIT, Zlib, 0BSD) – see `LICENSES.txt` there
 - content (texts, images): [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt)
 
 The traffic-light icon (`static/icon.svg`, Apache-2.0) and the screenshots (`assets/images/`, CC BY-SA 4.0) come from the [DoorMutex](https://github.com/padalton/doormutex) project.

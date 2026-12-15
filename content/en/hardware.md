@@ -37,7 +37,7 @@ What the first build showed: the light sensor gets too little light through its 
 
 ESP-IDF in C, built for battery operation. It runs on the first light and on the breadboard prototype: the lamps with the warning phases, the e-ink sign, the light sensor, the fuel gauge, and its own device in Home Assistant. If the hub or the network goes away, the light blinks yellow on its own, and a watchdog brings it back online.
 
-Still to come: deep sleep while nobody is in the office, flashing and Wi-Fi setup in the browser (ESP Web Tools; Wi-Fi setup with Improv over USB works already), and updates over the air with automatic rollback. For builds on mains power there is an ESPHome example – any ESP32 with three LEDs, same patterns, same failsafe.
+While nobody is in the office the light sleeps and looks every two minutes what the hub says. New firmware comes over the air, at the press of a button in Home Assistant, with an automatic rollback if the new version does not find the hub. The first installation runs [in the browser]({{< relref "flash" >}}) over USB, Wi-Fi setup included. For builds on mains power there is an ESPHome example – any ESP32 with three LEDs, same patterns, same failsafe.
 
 ## Breadboard prototype
 
@@ -58,7 +58,7 @@ With the alternative parts for stage 2 the wiring stays the same, only the board
 
 1. **Breadboard prototype** – done: firmware, LEDs, e-ink and light sensor on USB, then battery operation on an 18650 cell.
 2. **Circuit board and enclosure v1** – the first light is built and in use. Next: measuring the battery life, more light for the light sensor, and a second print with what the first one showed.
-3. **Polish:** battery life (deep sleep), web flasher, updates over the air.
+3. **Polish** – deep sleep, the web flasher and updates over the air are in. Open: the battery life over a full charge.
 4. **Release** – with OSHWA certification.
 
 On GitHub: the [breadboard parts list](https://github.com/padalton/doormutex/blob/main/docs/breadboard.md), the [circuit board](https://github.com/padalton/doormutex/blob/main/hardware/README.md) with its review and what it cost, the [enclosure](https://github.com/padalton/doormutex/blob/main/enclosure/README.md) and the [firmware](https://github.com/padalton/doormutex/blob/main/firmware/README.md).

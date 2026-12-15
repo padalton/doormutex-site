@@ -1,0 +1,18 @@
+{{- /* Web flasher (/flash/): ESP Web Tools from assets/vendor – the second
+       page with a script, with its own rule in static/_headers. The button
+       loads its other files (dialog, one per chip family) from the same
+       directory by name, so all of them are published under their own names. */ -}}
+{{ define "head" }}
+  {{- $dir := printf "vendor/esp-web-tools/%s" site.Params.firmware.ewt }}
+  {{- range resources.Match (printf "%s/*.js" $dir) }}{{ .Publish }}{{ end }}
+  {{- (resources.Get (printf "%s/LICENSES.txt" $dir)).Publish }}
+  {{- $js := resources.Get (printf "%s/install-button.js" $dir) }}
+  <script type="module" src="{{ $js.RelPermalink }}" integrity="{{ ($js | fingerprint).Data.Integrity }}"></script>
+{{ end }}
+{{ define "main" }}
+<article class="wrap prose flash">
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+  {{ .Content }}
+</article>
+{{ end }}

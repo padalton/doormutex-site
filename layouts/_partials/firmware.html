@@ -1,0 +1,32 @@
+{{- /* The firmware image of one board, as the release published it, and the
+       manifest ESP Web Tools wants for it. Hugo fetches the file while it
+       builds (GitHub's release files carry no CORS header, so a browser on
+       this site could not), checks it against the hash in the site config,
+       and publishes a copy under /firmware/<version>/. Returns the manifest
+       as a resource. */ -}}
+{{- $fw := site.Params.firmware -}}
+{{- $board := .board -}}
+{{- $file := printf "doormutex-firmware-%s-merged.bin" $board -}}
+{{- $url := printf "%s/v%s/%s" $fw.base $fw.version $file -}}
+{{- $want := index $fw.integrity $board -}}
+{{- $manifest := false -}}
+{{- with try (resources.GetRemote $url) -}}
+  {{- with .Err -}}
+    {{- errorf "firmware %s: %s" $url . -}}
+  {{- else with .Value -}}
+    {{- $got := (. | fingerprint "sha256").Data.Integrity -}}
+    {{- if ne $got $want -}}
+      {{- errorf "firmware %s: is %s, but params.firmware.integrity.%s says %s" $url $got $board $want -}}
+    {{- end -}}
+    {{- $bin := . | resources.Copy (printf "firmware/%s/%s" $fw.version $file) -}}
+    {{- $doc := dict
+          "name" (printf "DoorMutex (%s)" $board)
+          "version" $fw.version
+          "new_install_prompt_erase" true
+          "builds" (slice (dict "chipFamily" "ESP32-C6" "parts" (slice (dict "path" $bin.RelPermalink "offset" 0)))) -}}
+    {{- $manifest = $doc | jsonify | resources.FromString (printf "firmware/%s/%s.json" $fw.version $board) -}}
+  {{- else -}}
+    {{- errorf "firmware %s: not found" $url -}}
+  {{- end -}}
+{{- end -}}
+{{- return $manifest -}}

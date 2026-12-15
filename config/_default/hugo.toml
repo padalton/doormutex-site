@@ -18,6 +18,19 @@ disableKinds = ["taxonomy", "term", "rss"]
     place = "Mödling" # city / municipality only – the pages add the country
     email = "kontakt@doormutex.org" # contact address
 
+  # The firmware the flasher at /flash/ installs: Hugo fetches the merged
+  # image of every board from the release while it builds and refuses to
+  # build if a file is not the one named here. For a new release:
+  #   python3 scripts/firmware.py 0.4.1
+  # sets version and integrity from the release's checksums.txt.
+  [params.firmware]
+    base = "https://github.com/padalton/doormutex/releases/download"
+    version = "0.0.0"
+    ewt = "10.5.2" # ESP Web Tools, in assets/vendor/esp-web-tools/<this>/
+    [params.firmware.integrity]
+      pcb-v1 = "sha256-"
+      devkit = "sha256-"
+
 [languages]
   [languages.en]
     contentDir = "content/en"
@@ -36,3 +49,12 @@ disableKinds = ["taxonomy", "term", "rss"]
 
 [minify.tdewolff.html]
   keepWhitespace = false
+
+# The firmware images the flasher installs: resources.GetRemote cannot tell
+# from a binary file's content what it is, so it takes the server's word –
+# and needs a file extension for that media type.
+[mediaTypes."application/octet-stream"]
+  suffixes = ["bin"]
+
+[security.http]
+  mediaTypes = ['^application/octet-stream$']
