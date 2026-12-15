@@ -27,6 +27,11 @@ signals:
     text: Der PC ist gesperrt oder aus. Niemand im Büro.
 ---
 
+{{< gallery >}}
+{{< screenshot src="images/light-stairwell.jpg" alt="Die erste DoorMutex-Ampel an einem weißen Stiegengeländer: eine schwarze Miniatur-Verkehrsampel, die grüne Lampe leuchtet, das E-Ink-Schild darunter zeigt Herein, bis Mittwoch 08:00, nichts geplant" caption="Die erste Ampel, seit Dezember 2026 am Stiegengeländer: Grün, und „Herein“ am Schild." >}}
+{{< screenshot src="images/light-stairwell-side.jpg" alt="Dieselbe Ampel von der Seite: drei Lampen unter ihren Blenden, das Gehäuse hält mit einer Magnetplatte am Geländerpfosten" caption="Magnete halten sie am Stahlgeländer – keine Schrauben, kein Kabel." >}}
+{{< /gallery >}}
+
 ## Wie die Ampel entscheidet
 
 Jede Quelle meldet einen Anspruch, der stärkste gewinnt:
@@ -74,6 +79,6 @@ Ein kleines 1,54″-E-Ink-Display unter der Ampel liefert das Kleingedruckte: **
 
 *Stand: Dezember 2026.* Die Software läuft bereits, und es gibt Releases: der Hub mit seiner Web-App, der Linux-Desktop-Companion, das KDE-Widget und das Stream-Deck-Plugin. Eine Android-App mit Homescreen-Widgets ist im geschlossenen Test.
 
-Die Ampel selbst ist noch ein Prototyp. Sie läuft auf dem Steckbrett, über USB und mit einer 18650-Zelle; die ersten Platinen wurden im November 2026 bestellt und werden gerade gefertigt, und das 3D-gedruckte Gehäuse ist um sie herum konstruiert – siehe [Hardware]({{< relref "hardware" >}}). Bis die Ampel fertig ist, kann eine smarte Lampe in Home Assistant einspringen.
+Die erste Ampel ist gebaut: Die Platine ist im Dezember 2026 gekommen, noch am selben Tag ins 3D-gedruckte Gehäuse gewandert und hängt jetzt am Stiegengeländer – siehe [Hardware]({{< relref "hardware" >}}). Sie ist ein Einzelstück und ein erster Druck: Die Akkulaufzeit ist noch nicht gemessen, und was der Zusammenbau gezeigt hat, fließt in den nächsten Druck ein. Wer noch keine Ampel hat, kann eine smarte Lampe in Home Assistant einspringen lassen.
 
 [Verfolge das Projekt auf GitHub](https://github.com/padalton/doormutex) – alles ist Open Source und Open Hardware.

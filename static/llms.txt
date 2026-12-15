@@ -2,7 +2,7 @@
 
 > DoorMutex is an open-source busy light for the home office, built as a small traffic light: red means do not disturb, yellow means working, green means come in, off means nobody is there. It detects the state on its own – microphone, camera, Google Calendar, working hours, screen lock – and shows it to the family. Software and open hardware, self-hosted, no cloud service.
 
-Status, December 2026: the software (hub with web app, Linux desktop companion, KDE Plasma widget, Stream Deck plugin) runs and has releases; an Android app with home-screen widgets is in a closed test. The light itself (ESP32-C6, 1.54″ e-ink sign, 18650 cell, 3D-printed enclosure) is a prototype: it runs on a breadboard, and the first circuit boards are being manufactured. It is not for sale.
+Status, December 2026: the software (hub with web app, Linux desktop companion, KDE Plasma widget, Stream Deck plugin) runs and has releases; an Android app with home-screen widgets is in a closed test. The light itself (ESP32-C6, 1.54″ e-ink sign, 18650 cell, 3D-printed enclosure) exists as one unit: the first circuit board in the first print of the enclosure, built and in use since 15 December 2026; battery life is not measured yet. It is not for sale.
 
 ## Website
 
