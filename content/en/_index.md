@@ -27,6 +27,11 @@ signals:
     text: The PC is locked or off. Nobody's in the office.
 ---
 
+{{< gallery >}}
+{{< screenshot src="images/light-stairwell.jpg" alt="The first DoorMutex light on a white stair railing: a black miniature traffic light with the green lamp lit, the e-ink sign below it showing Herein, until Wednesday 08:00, nothing planned" caption="The first light, on the stair railing since December 2026: green, and “Herein” (come in) on the sign." >}}
+{{< screenshot src="images/light-stairwell-side.jpg" alt="The same light seen from the side: three lamps under their visors, the enclosure held on the railing post by a magnet plate" caption="Magnets hold it on the steel railing – no screws, no cable." >}}
+{{< /gallery >}}
+
 ## How the light decides
 
 Every source makes a claim, and the strongest one wins:
@@ -74,6 +79,6 @@ A small 1.54″ e-ink display below the light adds the small print: **absolute t
 
 *As of December 2026.* The software runs today and has releases: the hub with its web app, the Linux desktop companion, the KDE widget and the Stream Deck plugin. An Android app with home-screen widgets is in a closed test.
 
-The light itself is still a prototype. It runs on a breadboard, on USB and on an 18650 cell; the first circuit boards were ordered in November 2026 and are being manufactured, and the 3D-printed enclosure is modelled around them – see [Hardware]({{< relref "hardware" >}}). Until the light is ready, a smart lamp in Home Assistant can stand in for it.
+The first light is built: the circuit board arrived in December 2026, went into its 3D-printed enclosure the same day and now hangs on the stair railing – see [Hardware]({{< relref "hardware" >}}). It is one unit and a first print: the battery life is not measured yet, and what the build showed goes into the next print. If you have no light yet, a smart lamp in Home Assistant can stand in for it.
 
 [Follow the project on GitHub](https://github.com/padalton/doormutex) – everything is open source and open hardware.

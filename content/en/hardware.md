@@ -1,13 +1,13 @@
 ---
 title: Hardware
-description: The DoorMutex light – ESP32-C6, three chambers, a 1.54″ e-ink sign, an 18650 cell and a 3D-printed enclosure. Open hardware; the prototype runs, the first circuit boards are ordered.
-lead: A miniature traffic light, battery-powered, with a small e-ink sign. Open hardware – a working prototype, with the first circuit boards on their way.
+description: The DoorMutex light – ESP32-C6, three chambers, a 1.54″ e-ink sign, an 18650 cell and a 3D-printed enclosure. Open hardware; the first light is built and in use.
+lead: A miniature traffic light, battery-powered, with a small e-ink sign. Open hardware – and the first one is built.
 menus:
   main:
     weight: 20
 ---
 
-> **In development – as of December 2026.** The breadboard prototype runs, on USB and on an 18650 cell: all three lamps with the hub's state, the e-ink sign with the battery level, and brightness that follows the room. The first circuit boards were ordered in November 2026 and are being manufactured; the enclosure is modelled around them. Until the light is ready, a smart lamp in Home Assistant can stand in for it.
+> **In development – as of December 2026.** The first light is built and in use: the first circuit board in the first print of the enclosure, with all three lamps, the e-ink sign and the battery level, on the stair railing since 15 December 2026. It is one unit: the battery life and the shutdown of an empty cell are not tested yet. If you have no light, a smart lamp in Home Assistant can stand in for it.
 
 ## The light
 
@@ -20,9 +20,22 @@ menus:
 
 {{< screenshot class="wide" src="images/pcb-v1-front.png" alt="The front of the circuit board as the manufacturer renders it, lying on its side: a long black board with one LED per lamp, labelled 423 Locked, 429 Too Many Requests and 200 OK, the light sensor at the edge and the socket for the e-ink sign" caption="PCB v1, front, as the manufacturer renders it – the antenna end on the left. The lamps are labelled by what they answer in HTTP: 423 Locked, 429 Too Many Requests, 200 OK." >}}
 
+## The first light
+
+The first board arrived on 15 December 2026. With the cell holder and the e-ink socket soldered on by hand it ran the same afternoon, and by the evening it was in the first print of the enclosure.
+
+{{< gallery >}}
+{{< screenshot src="images/pcb-v1-bench.jpg" alt="The first assembled circuit board on the bench: the e-ink module on its eight-wire cable, a USB-C cable at the bottom edge, an 18650 cell beside it" caption="On the bench: the board, the e-ink sign on its cable, USB-C and the cell." >}}
+{{< screenshot src="images/pcb-v1-lamps.jpg" alt="The circuit board held in a hand with all three lamps lit: red at 423 Locked, yellow at 429 Too Many Requests, green at 200 OK" caption="The lamp test: 423 Locked, 429 Too Many Requests, 200 OK." >}}
+{{< screenshot src="images/pcb-v1-in-shell.jpg" alt="The enclosure from behind with the cover off: the circuit board as the back wall of the chambers, an 18650 cell in its holder, the USB-C socket at the bottom" caption="In the enclosure: the board is the back wall of the three chambers." >}}
+{{< screenshot src="images/light-desk.jpg" alt="The finished light lying on a desk, seen from the front: three lenses with concentric rings, the green one lit, the e-ink sign showing Herein until Wednesday 08:00" caption="Closed and running: green, “Herein · until Wed 08:00”." >}}
+{{< /gallery >}}
+
+What the first build showed: the light sensor gets too little light through its pinhole, so for now the lamps never dim below 60 %; two kinds of screw holes were too shallow for the screws at hand; and the board has to go in USB-C end first. All of it is in the model and the documentation for the next print.
+
 ## Firmware
 
-ESP-IDF in C, built for battery operation. It runs on the prototype today: the lamps with the warning phases, the e-ink sign, the light sensor, the fuel gauge, and its own device in Home Assistant. If the hub or the network goes away, the light blinks yellow on its own, and a watchdog brings it back online.
+ESP-IDF in C, built for battery operation. It runs on the first light and on the breadboard prototype: the lamps with the warning phases, the e-ink sign, the light sensor, the fuel gauge, and its own device in Home Assistant. If the hub or the network goes away, the light blinks yellow on its own, and a watchdog brings it back online.
 
 Still to come: deep sleep while nobody is in the office, flashing and Wi-Fi setup in the browser (ESP Web Tools; Wi-Fi setup with Improv over USB works already), and updates over the air with automatic rollback. For builds on mains power there is an ESPHome example – any ESP32 with three LEDs, same patterns, same failsafe.
 
@@ -44,7 +57,7 @@ With the alternative parts for stage 2 the wiring stays the same, only the board
 ## Roadmap
 
 1. **Breadboard prototype** – done: firmware, LEDs, e-ink and light sensor on USB, then battery operation on an 18650 cell.
-2. **Circuit board and enclosure v1** – the boards are ordered and being manufactured. Next: soldering the cell holder and the e-ink socket by hand, the first power-up, the firmware changes for the board, and printing the enclosure around it.
+2. **Circuit board and enclosure v1** – the first light is built and in use. Next: measuring the battery life, more light for the light sensor, and a second print with what the first one showed.
 3. **Polish:** battery life (deep sleep), web flasher, updates over the air.
 4. **Release** – with OSHWA certification.
 

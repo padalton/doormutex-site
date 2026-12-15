@@ -1,13 +1,13 @@
 ---
 title: Hardware
-description: Die DoorMutex-Ampel – ESP32-C6, drei Kammern, ein 1,54″-E-Ink-Schild, eine 18650-Zelle und ein 3D-gedrucktes Gehäuse. Open Hardware; der Prototyp läuft, die ersten Platinen sind bestellt.
-lead: Eine Miniatur-Verkehrsampel mit Akku und kleinem E-Ink-Schild. Open Hardware – ein laufender Prototyp, die ersten Platinen sind unterwegs.
+description: Die DoorMutex-Ampel – ESP32-C6, drei Kammern, ein 1,54″-E-Ink-Schild, eine 18650-Zelle und ein 3D-gedrucktes Gehäuse. Open Hardware; die erste Ampel ist gebaut und in Betrieb.
+lead: Eine Miniatur-Verkehrsampel mit Akku und kleinem E-Ink-Schild. Open Hardware – und die erste ist gebaut.
 menus:
   main:
     weight: 20
 ---
 
-> **In Entwicklung – Stand: Dezember 2026.** Der Steckbrett-Prototyp läuft, über USB und mit einer 18650-Zelle: alle drei Lampen mit dem Zustand vom Hub, das E-Ink-Schild mit Akkustand und eine Helligkeit, die sich nach dem Raum richtet. Die ersten Platinen wurden im November 2026 bestellt und werden gerade gefertigt; das Gehäuse ist um sie herum konstruiert. Bis die Ampel fertig ist, kann eine smarte Lampe in Home Assistant einspringen.
+> **In Entwicklung – Stand: Dezember 2026.** Die erste Ampel ist gebaut und in Betrieb: die erste Platine im ersten Druck des Gehäuses, mit allen drei Lampen, dem E-Ink-Schild und dem Akkustand, seit 15. Dezember 2026 am Stiegengeländer. Sie ist ein Einzelstück: Die Akkulaufzeit und das Abschalten bei leerer Zelle sind noch nicht getestet. Wer keine Ampel hat, kann eine smarte Lampe in Home Assistant einspringen lassen.
 
 ## Die Ampel
 
@@ -20,9 +20,22 @@ menus:
 
 {{< screenshot class="wide" src="images/pcb-v1-front.png" alt="Die Vorderseite der Platine, wie der Fertiger sie rendert, auf der Seite liegend: eine lange schwarze Platine mit einer LED pro Lampe, beschriftet mit 423 Locked, 429 Too Many Requests und 200 OK, dem Lichtsensor am Rand und der Buchse für das E-Ink-Schild" caption="PCB v1, Vorderseite, wie der Fertiger sie rendert – das Antennen-Ende links. Die Lampen sind mit dem beschriftet, was sie in HTTP antworten: 423 Locked, 429 Too Many Requests, 200 OK." >}}
 
+## Die erste Ampel
+
+Die erste Platine ist am 15. Dezember 2026 gekommen. Mit von Hand eingelötetem Zellenhalter und E-Ink-Buchse lief sie noch am selben Nachmittag, und am Abend saß sie im ersten Druck des Gehäuses.
+
+{{< gallery >}}
+{{< screenshot src="images/pcb-v1-bench.jpg" alt="Die erste bestückte Platine am Tisch: das E-Ink-Modul an seinem achtadrigen Kabel, ein USB-C-Kabel an der Unterkante, daneben eine 18650-Zelle" caption="Am Tisch: die Platine, das E-Ink-Schild am Kabel, USB-C und die Zelle." >}}
+{{< screenshot src="images/pcb-v1-lamps.jpg" alt="Die Platine in der Hand, alle drei Lampen leuchten: Rot bei 423 Locked, Gelb bei 429 Too Many Requests, Grün bei 200 OK" caption="Der Lampentest: 423 Locked, 429 Too Many Requests, 200 OK." >}}
+{{< screenshot src="images/pcb-v1-in-shell.jpg" alt="Das Gehäuse von hinten ohne Deckel: die Platine als Rückwand der Kammern, eine 18650-Zelle im Halter, die USB-C-Buchse unten" caption="Im Gehäuse: Die Platine ist die Rückwand der drei Kammern." >}}
+{{< screenshot src="images/light-desk.jpg" alt="Die fertige Ampel liegt am Tisch, von vorne gesehen: drei Linsen mit konzentrischen Ringen, die grüne leuchtet, das E-Ink-Schild zeigt Herein bis Mittwoch 08:00" caption="Zugeschraubt und in Betrieb: Grün, „Herein · bis Mi 08:00“." >}}
+{{< /gallery >}}
+
+Was der erste Aufbau gezeigt hat: Der Lichtsensor bekommt durch sein kleines Loch zu wenig Licht, deshalb dimmen die Lampen vorerst nie unter 60 %; zwei Arten von Schraubenlöchern waren für die vorhandenen Schrauben zu seicht; und die Platine muss mit dem USB-C-Ende voran hinein. Das alles steht für den nächsten Druck im Modell und in der Doku.
+
 ## Firmware
 
-ESP-IDF in C, gebaut für Akkubetrieb. Auf dem Prototyp läuft sie bereits: die Lampen mit den Warnphasen, das E-Ink-Schild, der Lichtsensor, die Akkuanzeige und ein eigenes Gerät in Home Assistant. Fallen Hub oder Netzwerk aus, blinkt die Ampel von selbst gelb, und ein Watchdog bringt sie wieder online.
+ESP-IDF in C, gebaut für Akkubetrieb. Sie läuft auf der ersten Ampel und auf dem Steckbrett-Prototyp: die Lampen mit den Warnphasen, das E-Ink-Schild, der Lichtsensor, die Akkuanzeige und ein eigenes Gerät in Home Assistant. Fallen Hub oder Netzwerk aus, blinkt die Ampel von selbst gelb, und ein Watchdog bringt sie wieder online.
 
 Noch offen: Tiefschlaf, wenn niemand im Büro ist, Flashen und WLAN-Einrichtung im Browser (ESP Web Tools; die WLAN-Einrichtung mit Improv über USB funktioniert schon) und drahtlose Updates mit automatischem Rollback. Für Aufbauten mit Netzteil gibt es ein ESPHome-Beispiel – ein beliebiger ESP32 mit drei LEDs, dieselben Muster, dieselbe Störungsanzeige.
 
@@ -44,7 +57,7 @@ Mit den alternativen Teilen für Stufe 2 bleibt die Verdrahtung gleich, nur die 
 ## Fahrplan
 
 1. **Steckbrett-Prototyp** – erledigt: Firmware, LEDs, E-Ink und Lichtsensor über USB, danach Akkubetrieb mit einer 18650-Zelle.
-2. **Platine und Gehäuse v1** – die Platinen sind bestellt und in Fertigung. Danach: Zellenhalter und E-Ink-Buchse von Hand einlöten, das erste Einschalten, die Firmware-Anpassungen für die Platine und das Gehäuse rundherum drucken.
+2. **Platine und Gehäuse v1** – die erste Ampel ist gebaut und in Betrieb. Als Nächstes: die Akkulaufzeit messen, mehr Licht für den Lichtsensor und ein zweiter Druck mit dem, was der erste gezeigt hat.
 3. **Feinschliff:** Akkulaufzeit (Tiefschlaf), Web-Flasher, drahtlose Updates.
 4. **Release** – mit OSHWA-Zertifizierung.
 
