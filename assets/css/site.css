@@ -96,6 +96,16 @@ img { max-width: 100%; height: auto; }
 .button.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .button:hover { text-decoration: none; border-color: var(--fg); }
 
+/* Badges: what somebody else checked – our own markup, not their image. */
+.badge {
+  display: inline-flex; margin: .15rem .5rem .15rem 0; border: 1px solid var(--line); border-radius: .45rem; overflow: hidden;
+  font-size: .9rem; font-weight: 600; line-height: 1.5; text-decoration: none; vertical-align: middle;
+}
+.badge span { padding: .2rem .65rem; }
+.badge-label { background: var(--card); color: var(--fg); }
+.badge-value { background: var(--green); color: #10140f; }
+.badge:hover { border-color: var(--fg); }
+
 /* Signal cards */
 .signals h2 { margin-top: 0; }
 .cards { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }

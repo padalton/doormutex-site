@@ -15,7 +15,11 @@ menus:
 | Hardware and enclosure | [CERN-OHL-S-2.0](https://ohwr.org/cern_ohl_s_v2.txt) |
 | Documentation and photos | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
-The licence of every file is recorded in the repository and checked with [REUSE](https://reuse.software/). The hardware is meant to be certified by the [Open Source Hardware Association](https://certification.oshwa.org/).
+The licence of every file is recorded in the repository and checked with [REUSE](https://reuse.software/) – in the project itself and, from outside, by the REUSE API. The project also holds the OpenSSF Best Practices badge, a checklist of what a carefully run open-source project does, from tests to a private way to report vulnerabilities.
+
+{{< badge label="OpenSSF Best Practices" value="passing" href="https://www.bestpractices.dev/projects/18253" >}} {{< badge label="REUSE" value="compliant" href="https://api.reuse.software/info/github.com/padalton/doormutex" >}}
+
+The application to certify the circuit board with the [Open Source Hardware Association](https://certification.oshwa.org/) was filed in December 2026 and is under review.
 
 ## Contribute
 

@@ -81,4 +81,6 @@ Ein kleines 1,54″-E-Ink-Display unter der Ampel liefert das Kleingedruckte: **
 
 Die erste Ampel ist gebaut: Die Platine ist im Dezember 2026 gekommen, noch am selben Tag ins 3D-gedruckte Gehäuse gewandert und hängt jetzt am Stiegengeländer – siehe [Hardware]({{< relref "hardware" >}}). Sie ist ein Einzelstück und ein erster Druck: Die Akkulaufzeit ist noch nicht gemessen, und was der Zusammenbau gezeigt hat, fließt in den nächsten Druck ein. Wer noch keine Ampel hat, kann eine smarte Lampe in Home Assistant einspringen lassen.
 
-[Verfolge das Projekt auf GitHub](https://github.com/padalton/doormutex) – alles ist Open Source und Open Hardware.
+[Verfolge das Projekt auf GitHub](https://github.com/padalton/doormutex) – alles ist [Open Source und Open Hardware]({{< relref "open-source" >}}).
+
+{{< badge label="OpenSSF Best Practices" value="bestanden" href="https://www.bestpractices.dev/de/projects/18253" >}} {{< badge label="REUSE" value="konform" href="https://api.reuse.software/info/github.com/padalton/doormutex" >}}
