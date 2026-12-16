@@ -24,9 +24,10 @@ Fails when
   - the installer's files (vendor/esp-web-tools/<version>/) are not exactly
     the ones noted in assets/…/SHA256SUMS, or one of them names another
     origin that is not on the short list of links it shows (ALLOWED_URLS),
-  - an install button's manifest, or a firmware image a manifest names, is
-    missing, on another origin, or not the image whose hash is in the site
-    config (params.firmware.integrity),
+  - an install button's manifest does not name exactly the three parts of
+    its board at the offsets of the site config (params.firmware.offsets),
+    or one of the files is missing, on another origin, or not the file whose
+    hash is in the config (params.firmware.integrity),
   - the relay is listed in a sitemap,
   - the headers in static/_headers and config/development/server.toml differ
     (apart from upgrade-insecure-requests, which only makes sense on HTTPS).
@@ -188,14 +189,19 @@ for html, p in pages.items():
         if doc.get("version") != FIRMWARE["version"]:
             errors.append(f"{manifest}: version {doc.get('version')!r}, the site config says {FIRMWARE['version']!r}")
         parts = [part for build in doc.get("builds", []) for part in build.get("parts", [])]
-        if len(parts) != 1 or [b.get("chipFamily") for b in doc["builds"]] != ["ESP32-C6"]:
-            errors.append(f"{manifest}: expected one ESP32-C6 build with one image")
+        offsets = FIRMWARE["offsets"]
+        want = [(f"doormutex-firmware-{board}-boot.bin", offsets["boot"]),
+                ("doormutex-firmware-otadata.bin", offsets["otadata"]),
+                (f"doormutex-firmware-{board}.bin", offsets["app"])]
+        if [b.get("chipFamily") for b in doc.get("builds", [])] != ["ESP32-C6"] or \
+                [(pathlib.PurePosixPath(part.get("path") or "").name, part.get("offset")) for part in parts] != want:
+            errors.append(f"{manifest}: expected one ESP32-C6 build with the parts {want}")
         for part in parts:
             image = target("https://doormutex.org" + manifest, part.get("path") or "")
             if urlsplit(part.get("path") or "").scheme or image is None or not image[0].is_file():
-                errors.append(f"{manifest}: image is not a file on this site: {part.get('path')!r}")
-            elif sri(image[0].read_bytes()) != FIRMWARE["integrity"].get(board):
-                errors.append(f"{manifest}: {part['path']} is not the image of params.firmware.integrity.{board}")
+                errors.append(f"{manifest}: part is not a file on this site: {part.get('path')!r}")
+            elif sri(image[0].read_bytes()) != FIRMWARE["integrity"].get(image[0].name):
+                errors.append(f"{manifest}: {part['path']} is not the file of params.firmware.integrity")
     for block in p.data_blocks:
         if rel in RELAY_PAGES:
             errors.append(f"{rel}: no structured data on the relay (its CSP sets require-trusted-types-for)")
