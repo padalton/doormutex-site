@@ -14,7 +14,7 @@ This policy has two parts: [this website](#website) and [the DoorMutex software'
 
 ### No cookies, no tracking
 
-This website sets no cookies, contains no analytics or tracking code and loads nothing from other websites – no fonts, no videos, no social media buttons. There is nothing to consent to, so there is no cookie banner. Only one page runs JavaScript – a small script from this website: the [Google sign-in relay](#relay).
+This website sets no cookies, contains no analytics or tracking code and loads nothing from other websites – no fonts, no videos, no social media buttons. There is nothing to consent to, so there is no cookie banner. JavaScript runs in two places only, with scripts from this website: the [firmware installer]({{< relref "flash" >}}) and the [Google sign-in relay](#relay).
 
 ### Hosting
 

@@ -31,4 +31,8 @@ English comes first, German is included. Adding your language takes JSON files f
 
 ## This website
 
-The [source of this website](https://github.com/padalton/doormutex-site) is open too: code under Apache-2.0, texts and images under CC BY-SA 4.0. The traffic-light icon and the screenshots come from the DoorMutex project. The site is static, sets no cookies and loads nothing from other websites. It runs no JavaScript – except on the page that relays a Google sign-in to your own hub, with a small script from this website.
+The [source of this website](https://github.com/padalton/doormutex-site) is open too: code under Apache-2.0, texts and images under CC BY-SA 4.0. The traffic-light icon and the screenshots come from the DoorMutex project. The site is static, sets no cookies and loads nothing from other websites. It runs no JavaScript – except in two places, with scripts from this website only: the [firmware installer]({{< relref "flash" >}}) and the page that relays a Google sign-in to your own hub.
+
+Mozilla's HTTP Observatory grades how well a website protects its visitors with what it tells the browser – HTTPS only, no foreign scripts, no embedding elsewhere. For doormutex.org the grade is A+ (December 2026).
+
+{{< badge label="Mozilla HTTP Observatory" value="A+" href="https://developer.mozilla.org/en-US/observatory/analyze?host=doormutex.org" >}}

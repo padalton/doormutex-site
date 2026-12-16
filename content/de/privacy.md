@@ -15,7 +15,7 @@ Diese Erklärung hat zwei Teile: [diese Website](#website) und [die Nutzung von 
 
 ### Keine Cookies, kein Tracking
 
-Diese Website setzt keine Cookies, enthält keinen Analyse- oder Tracking-Code und lädt nichts von anderen Websites – keine Schriften, keine Videos, keine Social-Media-Knöpfe. Es gibt nichts zuzustimmen, deshalb auch keinen Cookie-Banner. Nur eine Seite führt JavaScript aus – ein kleines Skript von dieser Website: die [Weiterleitung der Google-Anmeldung](#relay).
+Diese Website setzt keine Cookies, enthält keinen Analyse- oder Tracking-Code und lädt nichts von anderen Websites – keine Schriften, keine Videos, keine Social-Media-Knöpfe. Es gibt nichts zuzustimmen, deshalb auch keinen Cookie-Banner. JavaScript läuft nur an zwei Stellen, mit Skripten von dieser Website: im [Firmware-Installationsprogramm]({{< relref "flash" >}}) und in der [Weiterleitung der Google-Anmeldung](#relay).
 
 ### Hosting
 

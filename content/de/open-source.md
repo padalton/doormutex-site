@@ -31,4 +31,8 @@ Englisch zuerst, Deutsch ist dabei. Für deine Sprache brauchst du JSON-Dateien 
 
 ## Diese Website
 
-Auch der [Quellcode dieser Website](https://github.com/padalton/doormutex-site) ist offen: Code unter Apache-2.0, Texte und Bilder unter CC BY-SA 4.0. Das Ampel-Symbol und die Screenshots stammen aus dem DoorMutex-Projekt. Die Seite ist statisch, setzt keine Cookies und lädt nichts von anderen Websites. Sie führt kein JavaScript aus – außer auf der Seite, die eine Google-Anmeldung an deinen eigenen Hub weiterleitet, mit einem kleinen Skript von dieser Website.
+Auch der [Quellcode dieser Website](https://github.com/padalton/doormutex-site) ist offen: Code unter Apache-2.0, Texte und Bilder unter CC BY-SA 4.0. Das Ampel-Symbol und die Screenshots stammen aus dem DoorMutex-Projekt. Die Seite ist statisch, setzt keine Cookies und lädt nichts von anderen Websites. Sie führt kein JavaScript aus – außer an zwei Stellen, und dort nur Skripte von dieser Website: im [Firmware-Installationsprogramm]({{< relref "flash" >}}) und auf der Seite, die eine Google-Anmeldung an deinen eigenen Hub weiterleitet.
+
+Das HTTP Observatory von Mozilla benotet, wie gut eine Website ihre Besucher mit dem schützt, was sie dem Browser mitgibt – nur HTTPS, keine fremden Skripte, keine Einbettung anderswo. Für doormutex.org lautet die Note A+ (Dezember 2026).
+
+{{< badge label="Mozilla HTTP Observatory" value="A+" href="https://developer.mozilla.org/en-US/observatory/analyze?host=doormutex.org" >}}
