@@ -1,0 +1,12 @@
+{{- /* {{< flash board="pcb-v1" >}}Install on a light with PCB v1{{< /flash >}}
+       – the install button for one board, on a page with layout: flash. */ -}}
+{{- $m := partial "firmware.html" (dict "board" (.Get "board")) -}}
+{{- with $m -}}
+<p class="flash-button">
+  <esp-web-install-button manifest="{{ .RelPermalink }}">
+    <button slot="activate" class="button primary" type="button">{{ $.Inner }}</button>
+    <span slot="unsupported" class="relay-box relay-error">{{ T "flashUnsupported" }}</span>
+    <span slot="not-allowed" class="relay-box relay-error">{{ T "flashNotAllowed" }}</span>
+  </esp-web-install-button>
+</p>
+{{- end -}}

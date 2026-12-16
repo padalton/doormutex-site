@@ -37,7 +37,7 @@ Was der erste Aufbau gezeigt hat: Der Lichtsensor bekommt durch sein kleines Loc
 
 ESP-IDF in C, gebaut für Akkubetrieb. Sie läuft auf der ersten Ampel und auf dem Steckbrett-Prototyp: die Lampen mit den Warnphasen, das E-Ink-Schild, der Lichtsensor, die Akkuanzeige und ein eigenes Gerät in Home Assistant. Fallen Hub oder Netzwerk aus, blinkt die Ampel von selbst gelb, und ein Watchdog bringt sie wieder online.
 
-Noch offen: Tiefschlaf, wenn niemand im Büro ist, Flashen und WLAN-Einrichtung im Browser (ESP Web Tools; die WLAN-Einrichtung mit Improv über USB funktioniert schon) und drahtlose Updates mit automatischem Rollback. Für Aufbauten mit Netzteil gibt es ein ESPHome-Beispiel – ein beliebiger ESP32 mit drei LEDs, dieselben Muster, dieselbe Störungsanzeige.
+Ist niemand im Büro, schläft die Ampel und schaut alle zwei Minuten nach, was der Hub sagt. Neue Firmware kommt drahtlos, auf Knopfdruck in Home Assistant, mit automatischem Rollback, falls die neue Version den Hub nicht findet. Die erste Installation läuft [im Browser]({{< relref "flash" >}}) über USB, samt WLAN-Einrichtung. Für Aufbauten mit Netzteil gibt es ein ESPHome-Beispiel – ein beliebiger ESP32 mit drei LEDs, dieselben Muster, dieselbe Störungsanzeige.
 
 ## Steckbrett-Prototyp
 
@@ -58,7 +58,7 @@ Mit den alternativen Teilen für Stufe 2 bleibt die Verdrahtung gleich, nur die 
 
 1. **Steckbrett-Prototyp** – erledigt: Firmware, LEDs, E-Ink und Lichtsensor über USB, danach Akkubetrieb mit einer 18650-Zelle.
 2. **Platine und Gehäuse v1** – die erste Ampel ist gebaut und in Betrieb. Als Nächstes: die Akkulaufzeit messen, mehr Licht für den Lichtsensor und ein zweiter Druck mit dem, was der erste gezeigt hat.
-3. **Feinschliff:** Akkulaufzeit (Tiefschlaf), Web-Flasher, drahtlose Updates.
+3. **Feinschliff** – Tiefschlaf, Web-Flasher und drahtlose Updates sind da. Offen: die Akkulaufzeit über eine volle Ladung.
 4. **Release** – mit OSHWA-Zertifizierung.
 
 Auf GitHub (englisch): die [Teileliste für das Steckbrett](https://github.com/padalton/doormutex/blob/main/docs/breadboard.md), die [Platine](https://github.com/padalton/doormutex/blob/main/hardware/README.md) mit ihrem Review und den Kosten, das [Gehäuse](https://github.com/padalton/doormutex/blob/main/enclosure/README.md) und die [Firmware](https://github.com/padalton/doormutex/blob/main/firmware/README.md).

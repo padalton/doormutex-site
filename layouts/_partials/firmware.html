@@ -1,0 +1,44 @@
+{{- /* The firmware of one board, as the release published it, and the manifest
+       ESP Web Tools wants for it: three parts – bootloader with partition
+       table, blank OTA data, the app – that leave the settings between them
+       alone. Hugo fetches the files while it builds (GitHub's release files
+       carry no CORS header, so a browser on this site could not), checks
+       each against the hash in the site config, and publishes copies under
+       /firmware/<version>/. Returns the manifest as a resource. */ -}}
+{{- $fw := site.Params.firmware -}}
+{{- $board := .board -}}
+{{- $files := slice
+      (dict "file" (printf "doormutex-firmware-%s-boot.bin" $board) "offset" $fw.offsets.boot)
+      (dict "file" "doormutex-firmware-otadata.bin" "offset" $fw.offsets.otadata)
+      (dict "file" (printf "doormutex-firmware-%s.bin" $board) "offset" $fw.offsets.app) -}}
+{{- $parts := slice -}}
+{{- range $files -}}
+  {{- $url := printf "%s/v%s/%s" $fw.base $fw.version .file -}}
+  {{- $want := index $fw.integrity .file -}}
+  {{- $offset := .offset -}}
+  {{- $file := .file -}}
+  {{- with try (resources.GetRemote $url) -}}
+    {{- with .Err -}}
+      {{- errorf "firmware %s: %s" $url . -}}
+    {{- else with .Value -}}
+      {{- $got := (. | fingerprint "sha256").Data.Integrity -}}
+      {{- if ne $got $want -}}
+        {{- errorf "firmware %s: is %s, but params.firmware.integrity says %s" $url $got $want -}}
+      {{- end -}}
+      {{- $bin := . | resources.Copy (printf "firmware/%s/%s" $fw.version $file) -}}
+      {{- $parts = $parts | append (dict "path" $bin.RelPermalink "offset" (int $offset)) -}}
+    {{- else -}}
+      {{- errorf "firmware %s: not found" $url -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $manifest := false -}}
+{{- if eq (len $parts) (len $files) -}}
+  {{- $doc := dict
+        "name" (printf "DoorMutex (%s)" $board)
+        "version" $fw.version
+        "new_install_prompt_erase" true
+        "builds" (slice (dict "chipFamily" "ESP32-C6" "parts" $parts)) -}}
+  {{- $manifest = $doc | jsonify | resources.FromString (printf "firmware/%s/%s.json" $fw.version $board) -}}
+{{- end -}}
+{{- return $manifest -}}

@@ -9,6 +9,16 @@
     Referrer-Policy = "no-referrer"
     X-Content-Type-Options = "nosniff"
 
+# Firmware installer – see the /flash/* rules in static/_headers.
+[[headers]]
+  for = "/flash/**"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+[[headers]]
+  for = "/de/flash/**"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+
 # Google sign-in relay – see the /oauth/* rule in static/_headers.
 [[headers]]
   for = "/oauth/**"

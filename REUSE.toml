@@ -12,3 +12,20 @@ SPDX-License-Identifier = "Apache-2.0"
 path = ["**/*.md", "content/**", "i18n/**", "assets/images/**", "docs/**", "static/social-card.png", "static/llms.txt"]
 SPDX-FileCopyrightText = "2026 The DoorMutex contributors"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# ESP Web Tools for the firmware installer at /flash/, unchanged from its npm
+# package: a bundle of its own code and its libraries – the list and the
+# notices are in LICENSES.txt next to the files.
+[[annotations]]
+path = ["assets/vendor/esp-web-tools/**"]
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "ESPHome maintainers",
+  "2019 Espressif Systems (Shanghai) CO LTD",
+  "2017 Google LLC",
+  "2018-2023 Google, Inc.",
+  "Microsoft Corporation",
+  "1995-2013 Jean-loup Gailly and Mark Adler",
+  "2014-2017 Vitaly Puzrin and Andrey Tupitsin",
+]
+SPDX-License-Identifier = "Apache-2.0 AND BSD-3-Clause AND MIT AND Zlib AND 0BSD"

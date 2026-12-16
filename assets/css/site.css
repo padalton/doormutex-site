@@ -114,6 +114,8 @@ img { max-width: 100%; height: auto; }
 .prose blockquote { margin: 1.5rem 0; padding: .75rem 1rem; background: var(--card); border-left: 4px solid var(--yellow); border-radius: 0 .6rem .6rem 0; }
 .prose blockquote p { margin: .25rem 0; }
 .prose code { font-size: .92em; background: var(--card); border: 1px solid var(--line); border-radius: .3rem; padding: .05em .3em; overflow-wrap: anywhere; }
+.prose pre { background: var(--card); border: 1px solid var(--line); border-radius: .4rem; padding: .75rem 1rem; overflow-x: auto; }
+.prose pre code { background: none; border: 0; padding: 0; overflow-wrap: normal; }
 .prose table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .97rem; display: block; overflow-x: auto; }
 .prose th, .prose td { text-align: left; vertical-align: top; padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--line); }
 .prose th { font-weight: 600; }
@@ -133,6 +135,10 @@ button.button { font: inherit; font-weight: 600; cursor: pointer; }
 .relay-hub code { display: inline-block; font-size: 1.2rem; padding: .35em .6em; }
 .relay-box { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--yellow); border-radius: 0 .6rem .6rem 0; padding: .75rem 1rem; }
 .relay-error { border-left-color: var(--red); }
+
+/* Firmware installer (/flash/) */
+.flash-button { margin: 1rem 0; }
+.flash-button .relay-box { display: block; }
 .notfound .light { --size: 2rem; }
 
 /* Footer */

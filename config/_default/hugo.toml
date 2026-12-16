@@ -18,6 +18,30 @@ disableKinds = ["taxonomy", "term", "rss"]
     place = "Mödling" # city / municipality only – the pages add the country
     email = "kontakt@doormutex.org" # contact address
 
+  # The firmware the flasher at /flash/ installs: Hugo fetches the files
+  # from the release while it builds and refuses to build if one of them is
+  # not the one named here. For a new release:
+  #   python3 scripts/firmware.py 0.4.1
+  # sets version and integrity from the release's checksums.txt.
+  [params.firmware]
+    base = "https://github.com/padalton/doormutex/releases/download"
+    version = "0.4.0"
+    ewt = "10.5.2" # ESP Web Tools, in assets/vendor/esp-web-tools/<this>/
+    # Three parts per board, so that a light keeps its settings (NVS, between
+    # the first two) unless the user asks to erase it. The offsets are the
+    # firmware's partition layout (firmware/partitions.csv in doormutex;
+    # packaging/firmware.sh there fails if it changes).
+    [params.firmware.offsets]
+      boot = 0x0        # doormutex-firmware-<board>-boot.bin: bootloader, partition table
+      otadata = 0xf000  # doormutex-firmware-otadata.bin: start the first app slot
+      app = 0x20000     # doormutex-firmware-<board>.bin
+    [params.firmware.integrity]
+      "doormutex-firmware-otadata.bin" = "sha256-fSx6xIiL/XXNX1bo1h9pWVEhGDr8gVVsh2cy/TeCxi8="
+      "doormutex-firmware-pcb-v1-boot.bin" = "sha256-1xUw57/wbhPkDzNfX9CzWFp0bYAit47IM6XCBXQQsk0="
+      "doormutex-firmware-pcb-v1.bin" = "sha256-uTyd02kbZyjUCQiBh+gMe8XHz7ufqpky2aqA/yhWtNg="
+      "doormutex-firmware-devkit-boot.bin" = "sha256-X8RNnUrIhlzFLA6QvAQmkukSHtMHmVFUTTjhu7uO2rc="
+      "doormutex-firmware-devkit.bin" = "sha256-Hl2tY/f08u2aj/HwCAKJ73VipPGzsjQBQjI2+lupcHY="
+
 [languages]
   [languages.en]
     contentDir = "content/en"
@@ -36,3 +60,12 @@ disableKinds = ["taxonomy", "term", "rss"]
 
 [minify.tdewolff.html]
   keepWhitespace = false
+
+# The firmware images the flasher installs: resources.GetRemote cannot tell
+# from a binary file's content what it is, so it takes the server's word –
+# and needs a file extension for that media type.
+[mediaTypes."application/octet-stream"]
+  suffixes = ["bin"]
+
+[security.http]
+  mediaTypes = ['^application/octet-stream$']

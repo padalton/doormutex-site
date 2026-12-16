@@ -6,17 +6,28 @@ Fails when
     CSS url()) – the site promises "nothing loaded from other websites",
   - a page contains <style>, style="…", on…= handlers or javascript: links
     (blocked by the CSP),
-  - a page has a <script>, except the Google sign-in relay (SCRIPT_PAGES):
-    there only external, same-origin scripts with a matching integrity hash
-    and no inline code. Structured data (type="application/ld+json") is a
-    data block, not a script – nothing runs, the CSP has nothing to block –
-    and is allowed everywhere except on the relay, as valid JSON without src,
+  - a page has a <script>, except the Google sign-in relay and the firmware
+    installer (SCRIPT_PAGES): there only external, same-origin scripts with a
+    matching integrity hash and no inline code. Structured data
+    (type="application/ld+json") is a data block, not a script – nothing
+    runs, the CSP has nothing to block – and is allowed everywhere except on
+    the relay, as valid JSON without src,
   - an internal link or anchor points nowhere,
   - the headers from static/_headers (resolved like Cloudflare does: rules in
     file order, values of several rules joined, "!" detaches) don't give every
     page exactly one CSP with script-src 'none' – or, on the relay, one CSP
     that equals the global one except for script-src 'self' and a few
-    stricter directives, plus no-referrer, noindex and no-store,
+    stricter directives, plus no-referrer, noindex and no-store; on the
+    installer one CSP that equals the global one except for script-src 'self'
+    and style-src 'self' 'unsafe-inline', and a Permissions-Policy that
+    equals the global one except for usb=(self),
+  - the installer's files (vendor/esp-web-tools/<version>/) are not exactly
+    the ones noted in assets/…/SHA256SUMS, or one of them names another
+    origin that is not on the short list of links it shows (ALLOWED_URLS),
+  - an install button's manifest does not name exactly the three parts of
+    its board at the offsets of the site config (params.firmware.offsets),
+    or one of the files is missing, on another origin, or not the file whose
+    hash is in the config (params.firmware.integrity),
   - the relay is listed in a sitemap,
   - the headers in static/_headers and config/development/server.toml differ
     (apart from upgrade-insecure-requests, which only makes sense on HTTPS).
@@ -36,12 +47,27 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "public").resolve()
 OWN_HOSTS = {"doormutex.org", "www.doormutex.org"}
 # The only pages allowed to run a script (same-origin file with SRI only).
-SCRIPT_PAGES = {"/oauth/index.html"}
+RELAY_PAGES = {"/oauth/index.html"}
+FLASH_PAGES = {"/flash/index.html", "/de/flash/index.html"}
+SCRIPT_PAGES = RELAY_PAGES | FLASH_PAGES
 # Structured data: read by search engines, never executed.
 LD_JSON = "application/ld+json"
 # Directives the relay's CSP may add on top of the global one (stricter only).
 RELAY_EXTRA = {"connect-src 'none'", "require-trusted-types-for 'script'"}
 RELAY_HEADERS = {"referrer-policy": "no-referrer", "x-robots-tag": "noindex", "cache-control": "no-store"}
+# What the installer's CSP adds: its components style themselves inline.
+FLASH_EXTRA = {"style-src 'self' 'unsafe-inline'"}
+# Addresses in ESP Web Tools' files: links it shows (USB drivers, its home
+# page, Home Assistant's "add device") and XML namespaces. Nothing it loads.
+ALLOWED_URLS = (
+    "https://esphome.github.io/esp-web-tools/",
+    "https://my.home-assistant.io/redirect/config_flow_start/",
+    "https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers",
+    "https://www.wch.cn/downloads/",
+    "http://www.w3.org/",
+)
+CONFIG = tomllib.loads((ROOT / "config" / "_default" / "hugo.toml").read_text(encoding="utf-8"))
+FIRMWARE = CONFIG["params"]["firmware"]
 
 errors: list[str] = []
 
@@ -56,6 +82,7 @@ class Page(HTMLParser):
         self.scripts: list[dict] = []  # code
         self.data_blocks: list[dict] = []  # <script type="application/ld+json">
         self.inline_script = False
+        self.manifests: list[str] = []  # <esp-web-install-button manifest="…">
         self._in_script: dict | None = None
 
     def handle_starttag(self, tag, attrs):
@@ -86,6 +113,8 @@ class Page(HTMLParser):
             (self.links if {"canonical", "alternate"} & set(rel) else self.loads).append(a["href"])
         if tag == "a" and a.get("href"):
             self.links.append(a["href"])
+        if tag == "esp-web-install-button":
+            self.manifests.append(a.get("manifest") or "")
 
     def handle_endtag(self, tag):
         if tag == "script":
@@ -117,6 +146,10 @@ def target(page_url: str, url: str) -> tuple[pathlib.Path, str] | None:
     return file, unquote(parts.fragment)
 
 
+def sri(data: bytes) -> str:
+    return "sha256-" + base64.b64encode(hashlib.sha256(data).digest()).decode()
+
+
 pages: dict[pathlib.Path, Page] = {}
 for html in sorted(SITE.rglob("*.html")):
     p = Page()
@@ -134,16 +167,43 @@ for html, p in pages.items():
         if p.inline_script:
             errors.append(f"{rel}: inline script is not allowed (CSP script-src 'self')")
         for script in p.scripts:
-            src, sri = script.get("src") or "", script.get("integrity") or ""
+            src, sri_attr = script.get("src") or "", script.get("integrity") or ""
             t = target(page_url, src) if src else None
             if not src or external(src) or t is None or urlsplit(src).scheme:
                 errors.append(f"{rel}: script must be a same-origin file: {src or '(inline)'}")
             elif not t[0].is_file():
                 errors.append(f"{rel}: missing script {src}")
-            elif sri != "sha256-" + base64.b64encode(hashlib.sha256(t[0].read_bytes()).digest()).decode():
+            elif sri_attr != sri(t[0].read_bytes()):
                 errors.append(f"{rel}: script {src} lacks a matching sha256 integrity hash")
+    if p.manifests and rel not in FLASH_PAGES:
+        errors.append(f"{rel}: install button outside the installer pages {sorted(FLASH_PAGES)}")
+    if rel in FLASH_PAGES and not p.manifests:
+        errors.append(f"{rel}: no install button")
+    for manifest in p.manifests:
+        t = target(page_url, manifest)
+        if not manifest or urlsplit(manifest).scheme or t is None or not t[0].is_file():
+            errors.append(f"{rel}: install button without a manifest on this site: {manifest!r}")
+            continue
+        doc = json.loads(t[0].read_text(encoding="utf-8"))
+        board = t[0].stem
+        if doc.get("version") != FIRMWARE["version"]:
+            errors.append(f"{manifest}: version {doc.get('version')!r}, the site config says {FIRMWARE['version']!r}")
+        parts = [part for build in doc.get("builds", []) for part in build.get("parts", [])]
+        offsets = FIRMWARE["offsets"]
+        want = [(f"doormutex-firmware-{board}-boot.bin", offsets["boot"]),
+                ("doormutex-firmware-otadata.bin", offsets["otadata"]),
+                (f"doormutex-firmware-{board}.bin", offsets["app"])]
+        if [b.get("chipFamily") for b in doc.get("builds", [])] != ["ESP32-C6"] or \
+                [(pathlib.PurePosixPath(part.get("path") or "").name, part.get("offset")) for part in parts] != want:
+            errors.append(f"{manifest}: expected one ESP32-C6 build with the parts {want}")
+        for part in parts:
+            image = target("https://doormutex.org" + manifest, part.get("path") or "")
+            if urlsplit(part.get("path") or "").scheme or image is None or not image[0].is_file():
+                errors.append(f"{manifest}: part is not a file on this site: {part.get('path')!r}")
+            elif sri(image[0].read_bytes()) != FIRMWARE["integrity"].get(image[0].name):
+                errors.append(f"{manifest}: {part['path']} is not the file of params.firmware.integrity")
     for block in p.data_blocks:
-        if rel in SCRIPT_PAGES:
+        if rel in RELAY_PAGES:
             errors.append(f"{rel}: no structured data on the relay (its CSP sets require-trusted-types-for)")
         if "src" in block:
             errors.append(f"{rel}: structured data must be inline, not loaded: {block['src']}")
@@ -251,6 +311,14 @@ for html in pages:
         if csp != global_csp:
             errors.append(f"{url_path}: CSP differs from the global one: {sorted(csp ^ global_csp)}")
         continue
+    if path in FLASH_PAGES:
+        if csp != (global_csp - {"script-src 'none'"}) | {"script-src 'self'"} | FLASH_EXTRA:
+            errors.append(f"{url_path}: CSP may only differ from the global one by script-src 'self' "
+                          f"and {sorted(FLASH_EXTRA)}: {sorted(csp ^ global_csp)}")
+        want = single(cloudflare_headers("/"), "permissions-policy", "/").replace("usb=()", "usb=(self)")
+        if single(headers, "permissions-policy", url_path) != want:
+            errors.append(f"{url_path}: Permissions-Policy must be the global one with usb=(self)")
+        continue
     if csp - RELAY_EXTRA != (global_csp - {"script-src 'none'"}) | {"script-src 'self'"}:
         errors.append(f"{url_path}: CSP may only differ from the global one by script-src 'self' "
                       f"and {sorted(RELAY_EXTRA)}: {sorted(csp ^ global_csp)}")
@@ -268,6 +336,26 @@ for path in sorted(SCRIPT_PAGES):
     if not (SITE / path.lstrip("/")).is_file():
         errors.append(f"{path}: missing (listed in SCRIPT_PAGES)")
 
+# The installer: exactly the files that were vendored, and nothing in them
+# that names another origin beyond the links it shows.
+vendored = ROOT / "assets" / "vendor" / "esp-web-tools" / FIRMWARE["ewt"]
+published = SITE / "vendor" / "esp-web-tools" / FIRMWARE["ewt"]
+sums = dict(reversed(line.split()) for line in (vendored / "SHA256SUMS").read_text().splitlines())
+if sorted(sums) != sorted(f.name for f in vendored.glob("*.js")):
+    errors.append(f"{vendored.relative_to(ROOT)}: SHA256SUMS does not list exactly the .js files there")
+if sorted(f.name for f in published.glob("*")) != sorted([*sums, "LICENSES.txt"]):
+    errors.append(f"/{published.relative_to(SITE)}: not exactly the vendored files and LICENSES.txt")
+for name, digest in sums.items():
+    for file in (vendored / name, published / name):
+        if not file.is_file() or hashlib.sha256(file.read_bytes()).hexdigest() != digest:
+            errors.append(f"{file}: missing or not the file in SHA256SUMS")
+    for url in re.findall(r"""(?:https?:)?//[A-Za-z0-9.-]+\.[A-Za-z]{2,}[^\s"'`)<\\]*""", (vendored / name).read_text(encoding="utf-8")):
+        if not url.startswith(ALLOWED_URLS):
+            errors.append(f"{name}: names another origin: {url}")
+for other in (SITE / "vendor").rglob("*"):
+    if other.is_file() and published not in other.parents:
+        errors.append(f"/{other.relative_to(SITE)}: vendored file outside esp-web-tools/{FIRMWARE['ewt']}")
+
 for path in ["/", *(p.removesuffix("index.html") for p in sorted(SCRIPT_PAGES))]:
     dev = hugo_headers(path).get("content-security-policy", "")
     if normalise(dev) != normalise(";".join(cloudflare_headers(path).get("content-security-policy", []))):
@@ -277,4 +365,4 @@ if errors:
     print("\n".join(errors))
     sys.exit(1)
 print(f"ok: {len(pages)} pages, no external assets, no inline code, scripts only on {', '.join(sorted(SCRIPT_PAGES))}, "
-      "headers in sync, all internal links resolve")
+      f"installer files as vendored, firmware {FIRMWARE['version']} as pinned, headers in sync, all internal links resolve")
