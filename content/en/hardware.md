@@ -59,6 +59,6 @@ With the alternative parts for stage 2 the wiring stays the same, only the board
 1. **Breadboard prototype** – done: firmware, LEDs, e-ink and light sensor on USB, then battery operation on an 18650 cell.
 2. **Circuit board and enclosure v1** – the first light is built and in use. Next: measuring the battery life, more light for the light sensor, and a second print with what the first one showed.
 3. **Polish** – deep sleep, the web flasher and updates over the air are in. Open: the battery life over a full charge.
-4. **Release** – with OSHWA certification.
+4. **Release** – with OSHWA certification; the application was filed in December 2026.
 
 On GitHub: the [breadboard parts list](https://github.com/padalton/doormutex/blob/main/docs/breadboard.md), the [circuit board](https://github.com/padalton/doormutex/blob/main/hardware/README.md) with its review and what it cost, the [enclosure](https://github.com/padalton/doormutex/blob/main/enclosure/README.md) and the [firmware](https://github.com/padalton/doormutex/blob/main/firmware/README.md).

@@ -1,0 +1,4 @@
+{{- /* {{< badge label="REUSE" value="compliant" href="https://…" >}} – what
+   somebody else checked, as a link to where they say so. Our own markup and
+   not their badge image: the site loads nothing from other websites. */ -}}
+<a class="badge" href="{{ .Get "href" }}"><span class="badge-label">{{ .Get "label" }}</span> <span class="badge-value">{{ .Get "value" }}</span></a>

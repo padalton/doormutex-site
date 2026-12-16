@@ -59,6 +59,6 @@ Mit den alternativen Teilen für Stufe 2 bleibt die Verdrahtung gleich, nur die 
 1. **Steckbrett-Prototyp** – erledigt: Firmware, LEDs, E-Ink und Lichtsensor über USB, danach Akkubetrieb mit einer 18650-Zelle.
 2. **Platine und Gehäuse v1** – die erste Ampel ist gebaut und in Betrieb. Als Nächstes: die Akkulaufzeit messen, mehr Licht für den Lichtsensor und ein zweiter Druck mit dem, was der erste gezeigt hat.
 3. **Feinschliff** – Tiefschlaf, Web-Flasher und drahtlose Updates sind da. Offen: die Akkulaufzeit über eine volle Ladung.
-4. **Release** – mit OSHWA-Zertifizierung.
+4. **Release** – mit OSHWA-Zertifizierung; der Antrag ist im Dezember 2026 eingereicht worden.
 
 Auf GitHub (englisch): die [Teileliste für das Steckbrett](https://github.com/padalton/doormutex/blob/main/docs/breadboard.md), die [Platine](https://github.com/padalton/doormutex/blob/main/hardware/README.md) mit ihrem Review und den Kosten, das [Gehäuse](https://github.com/padalton/doormutex/blob/main/enclosure/README.md) und die [Firmware](https://github.com/padalton/doormutex/blob/main/firmware/README.md).

@@ -81,4 +81,6 @@ A small 1.54″ e-ink display below the light adds the small print: **absolute t
 
 The first light is built: the circuit board arrived in December 2026, went into its 3D-printed enclosure the same day and now hangs on the stair railing – see [Hardware]({{< relref "hardware" >}}). It is one unit and a first print: the battery life is not measured yet, and what the build showed goes into the next print. If you have no light yet, a smart lamp in Home Assistant can stand in for it.
 
-[Follow the project on GitHub](https://github.com/padalton/doormutex) – everything is open source and open hardware.
+[Follow the project on GitHub](https://github.com/padalton/doormutex) – everything is [open source and open hardware]({{< relref "open-source" >}}).
+
+{{< badge label="OpenSSF Best Practices" value="passing" href="https://www.bestpractices.dev/projects/18253" >}} {{< badge label="REUSE" value="compliant" href="https://api.reuse.software/info/github.com/padalton/doormutex" >}}

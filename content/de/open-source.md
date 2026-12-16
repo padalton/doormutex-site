@@ -15,7 +15,11 @@ menus:
 | Hardware und Gehäuse | [CERN-OHL-S-2.0](https://ohwr.org/cern_ohl_s_v2.txt) |
 | Dokumentation und Fotos | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de) |
 
-Die Lizenz jeder Datei ist im Repository festgehalten und wird mit [REUSE](https://reuse.software/) geprüft. Die Hardware soll von der [Open Source Hardware Association](https://certification.oshwa.org/) zertifiziert werden.
+Die Lizenz jeder Datei ist im Repository festgehalten und wird mit [REUSE](https://reuse.software/) geprüft – im Projekt selbst und von außen durch die REUSE-API. Das Projekt trägt außerdem die Plakette „OpenSSF Best Practices“, eine Checkliste dessen, was ein sorgfältig geführtes Open-Source-Projekt tut, von Tests bis zu einem vertraulichen Weg, Sicherheitslücken zu melden.
+
+{{< badge label="OpenSSF Best Practices" value="bestanden" href="https://www.bestpractices.dev/de/projects/18253" >}} {{< badge label="REUSE" value="konform" href="https://api.reuse.software/info/github.com/padalton/doormutex" >}}
+
+Der Antrag, die Platine von der [Open Source Hardware Association](https://certification.oshwa.org/) zertifizieren zu lassen, ist im Dezember 2026 eingereicht worden und wird geprüft.
 
 ## Mitmachen
 
