@@ -19,7 +19,9 @@ Die Lizenz jeder Datei ist im Repository festgehalten und wird mit [REUSE](https
 
 {{< badge label="OpenSSF Best Practices" value="bestanden" href="https://www.bestpractices.dev/de/projects/18253" >}} {{< badge label="REUSE" value="konform" href="https://api.reuse.software/info/github.com/padalton/doormutex" >}}
 
-Der Antrag, die Platine von der [Open Source Hardware Association](https://certification.oshwa.org/) zertifizieren zu lassen, ist im Dezember 2026 eingereicht worden und wird geprüft.
+Die Ampel ist zertifizierte Open-Source-Hardware: Die [Open Source Hardware Association](https://certification.oshwa.org/) führt Version 1.0 – die Platine mit ihrem Gehäuse – seit Dezember 2026 als [AT000010](https://certification.oshwa.org/at000010.html) in ihrem Verzeichnis.
+
+{{< oshwa alt="Zertifizierungszeichen der OSHWA: OSHW AT000010" >}}
 
 ## Mitmachen
 

@@ -83,4 +83,4 @@ The first light is built: the circuit board arrived in December 2026, went into 
 
 [Follow the project on GitHub](https://github.com/padalton/doormutex) – everything is [open source and open hardware]({{< relref "open-source" >}}).
 
-{{< badge label="OpenSSF Best Practices" value="passing" href="https://www.bestpractices.dev/projects/18253" >}} {{< badge label="REUSE" value="compliant" href="https://api.reuse.software/info/github.com/padalton/doormutex" >}}
+{{< badge label="OpenSSF Best Practices" value="passing" href="https://www.bestpractices.dev/projects/18253" >}} {{< badge label="REUSE" value="compliant" href="https://api.reuse.software/info/github.com/padalton/doormutex" >}} {{< badge label="OSHWA certified" value="AT000010" href="https://certification.oshwa.org/at000010.html" >}}

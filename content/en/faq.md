@@ -16,7 +16,7 @@ questions:
   - q: "Do I need the hardware?"
     a: "No. The software runs today without the DoorMutex light. The state shows in the web app, the KDE widget, on a Stream Deck and on phones, and a smart lamp in Home Assistant can stand in for the light. If you like to solder, any ESP32 with three LEDs works with the ESPHome example."
   - q: "Can I buy the light?"
-    a: "No. DoorMutex is a non-commercial project and sells nothing. The light is open hardware: the circuit board is designed for assembly by JLCPCB, the enclosure for a 3D printer. As of December 2026 the first light is built and in use, but it is one unit and not everything is tested yet – wait for the release if you want to build one."
+    a: "No. DoorMutex is a non-commercial project and sells nothing. The light is open hardware, certified by the Open Source Hardware Association (AT000010): the circuit board is designed for assembly by JLCPCB, the enclosure for a 3D printer. As of December 2026 the first light is built and in use, but it is one unit and not everything is tested yet – wait for the release if you want to build one."
   - q: "Does it work on Windows or macOS?"
     a: "Partly. The desktop companion, which detects microphone, camera and screen lock, exists for Linux only (built on KDE Plasma 6 with PipeWire). Without it, the calendar, the working hours and manual control still work from any browser, a phone or Home Assistant. The Stream Deck plugin is also built for Elgato's app on Windows and macOS, though it has only been tested on Linux so far. DoorMutex is open source: if you want a companion for Windows or macOS, you are welcome to build one and open a pull request."
   - q: "Do I need Home Assistant?"

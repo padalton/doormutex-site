@@ -106,6 +106,10 @@ img { max-width: 100%; height: auto; }
 .badge-value { background: var(--green); color: #10140f; }
 .badge:hover { border-color: var(--fg); }
 
+/* OSHWA's certification mark, linked to the directory entry. */
+.oshwa-mark { display: inline-block; margin: .25rem 0; }
+.oshwa-mark img { display: block; height: 4.5rem; width: auto; }
+
 /* Signal cards */
 .signals h2 { margin-top: 0; }
 .cards { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }

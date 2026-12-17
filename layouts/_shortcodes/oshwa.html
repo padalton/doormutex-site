@@ -1,0 +1,7 @@
+{{- /* {{< oshwa alt="…" >}} – OSHWA's certification mark with the project's
+   number, as a link to its entry in OSHWA's directory. The two pictures are
+   files of this site (the number drawn as outlines, so that no font has to
+   load); a dark theme gets the white one. */ -}}
+{{- $mark := resources.Get "images/oshwa-AT000010.svg" | fingerprint -}}
+{{- $white := resources.Get "images/oshwa-AT000010-white.svg" | fingerprint -}}
+<a class="oshwa-mark" href="https://certification.oshwa.org/at000010.html"><picture><source media="(prefers-color-scheme: dark)" srcset="{{ $white.RelPermalink }}"><img src="{{ $mark.RelPermalink }}" width="590" height="165" alt="{{ .Get "alt" }}"></picture></a>
