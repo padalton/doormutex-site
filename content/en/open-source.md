@@ -19,7 +19,9 @@ The licence of every file is recorded in the repository and checked with [REUSE]
 
 {{< badge label="OpenSSF Best Practices" value="passing" href="https://www.bestpractices.dev/projects/18253" >}} {{< badge label="REUSE" value="compliant" href="https://api.reuse.software/info/github.com/padalton/doormutex" >}}
 
-The application to certify the circuit board with the [Open Source Hardware Association](https://certification.oshwa.org/) was filed in December 2026 and is under review.
+The light is certified open source hardware: the [Open Source Hardware Association](https://certification.oshwa.org/) lists version 1.0 – the circuit board with its enclosure – as [AT000010](https://certification.oshwa.org/at000010.html) in its directory, since December 2026.
+
+{{< oshwa alt="OSHWA certification mark: OSHW AT000010" >}}
 
 ## Contribute
 

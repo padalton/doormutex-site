@@ -83,4 +83,4 @@ Die erste Ampel ist gebaut: Die Platine ist im Dezember 2026 gekommen, noch am s
 
 [Verfolge das Projekt auf GitHub](https://github.com/padalton/doormutex) – alles ist [Open Source und Open Hardware]({{< relref "open-source" >}}).
 
-{{< badge label="OpenSSF Best Practices" value="bestanden" href="https://www.bestpractices.dev/de/projects/18253" >}} {{< badge label="REUSE" value="konform" href="https://api.reuse.software/info/github.com/padalton/doormutex" >}}
+{{< badge label="OpenSSF Best Practices" value="bestanden" href="https://www.bestpractices.dev/de/projects/18253" >}} {{< badge label="REUSE" value="konform" href="https://api.reuse.software/info/github.com/padalton/doormutex" >}} {{< badge label="OSHWA-zertifiziert" value="AT000010" href="https://certification.oshwa.org/at000010.html" >}}
