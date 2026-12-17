@@ -19,10 +19,12 @@ Diese Seite schreibt die Firmware **{{< firmware-version >}}** per USB auf eine 
 
 {{< flash board="devkit" >}}Auf den Steckbrett-Aufbau installieren{{< /flash >}}
 
-1. Klick auf den Knopf für deine Platine und wähle den Anschluss **USB JTAG/serial debug unit**.
-2. **Löschen oder behalten.** Bei einer neuen Platine: löschen. Bei einer eingerichteten Ampel: Daten behalten, dann bleiben Einstellungen und WLAN erhalten.
-3. **WLAN.** Nach der Installation fragt der Dialog nach deinem Netz (2,4 GHz) und dem Passwort.
-4. **MQTT.** Öffne im Dialog *Logs & Console* und sag der Ampel, wo dein Broker ist und welches Profil des Hubs sie zeigt:
+1. **Neue Platine: zuerst in den Download-Modus.** Eine Platine, die noch nie beschrieben wurde, startet alle paar Sekunden neu, und ihr Anschluss kommt und geht dabei. **BOOT** halten, **RESET** kurz drücken, BOOT loslassen – beide Taster sind auf der Rückseite von PCB v1 beschriftet (am DevKit: *BOOT* und *RST*). Der Anschluss bleibt dann da. Eine Ampel, die schon einmal lief, überspringt diesen Schritt.
+2. Klick auf den Knopf für deine Platine und wähle den Anschluss **USB JTAG/serial debug unit**.
+3. **Löschen oder behalten.** Bei einer neuen Platine: löschen. Bei einer eingerichteten Ampel: Daten behalten, dann bleiben Einstellungen und WLAN erhalten.
+4. **Neue Platine: RESET drücken,** sobald die Installation fertig ist. Erst dann startet sie ihre Firmware.
+5. **WLAN.** Nach der Installation fragt der Dialog nach deinem Netz (2,4 GHz) und dem Passwort.
+6. **MQTT.** Das Schild bleibt leer und die Lampen dunkel, bis die Ampel deinen Broker kennt: ihr Bild kommt vom Hub. Öffne im Dialog *Logs & Console* und sag der Ampel, wo dein Broker ist und welches Profil des Hubs sie zeigt:
 
    ```
    set mqtt_url mqtt://192.168.1.10:1883
@@ -33,8 +35,6 @@ Diese Seite schreibt die Firmware **{{< firmware-version >}}** per USB auf eine 
    ```
 
    `show` zeigt die Einstellungen und was die Ampel sieht, `help` alle Befehle. Die Ampel erscheint danach von selbst in Home Assistant.
-
-**Eine Platine, die noch nie beschrieben wurde,** startet alle paar Sekunden neu, und ihr Anschluss kommt und geht dabei. Bring sie zuerst in den Download-Modus: **BOOT** halten, **RESET** kurz drücken, BOOT loslassen. Nach der Installation einmal RESET drücken.
 
 ## Spätere Updates
 
