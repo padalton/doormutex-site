@@ -19,10 +19,12 @@ This page writes firmware **{{< firmware-version >}}** to a light over USB and h
 
 {{< flash board="devkit" >}}Install on the breadboard build{{< /flash >}}
 
-1. Click the button for your board and pick the port **USB JTAG/serial debug unit**.
-2. **Erase or keep.** On a new board, erase. On a light that is already set up, keep the data: its settings and Wi-Fi stay.
-3. **Wi-Fi.** After the installation the dialog asks for your network (2.4 GHz) and its password.
-4. **MQTT.** Open *Logs & Console* in the dialog and tell the light where your broker is and which profile of the hub it shows:
+1. **A new board: download mode first.** A board that has never been flashed restarts every few seconds, and its port comes and goes with it. Hold **BOOT**, press **RESET** briefly, let go of BOOT – both are labelled on the back of PCB v1 (on the DevKit: *BOOT* and *RST*). The port then stays. A light that has run before skips this step.
+2. Click the button for your board and pick the port **USB JTAG/serial debug unit**.
+3. **Erase or keep.** On a new board, erase. On a light that is already set up, keep the data: its settings and Wi-Fi stay.
+4. **A new board: press RESET** once the installation has finished. Only then it starts its firmware.
+5. **Wi-Fi.** After the installation the dialog asks for your network (2.4 GHz) and its password.
+6. **MQTT.** The sign stays blank and the lamps dark until the light knows your broker: its picture comes from the hub. Open *Logs & Console* in the dialog and tell the light where your broker is and which profile of the hub it shows:
 
    ```
    set mqtt_url mqtt://192.168.1.10:1883
@@ -33,8 +35,6 @@ This page writes firmware **{{< firmware-version >}}** to a light over USB and h
    ```
 
    `show` prints the settings and what the light sees; `help` lists every command. The light then appears in Home Assistant by itself.
-
-**A board that has never been flashed** restarts every few seconds, and its port comes and goes with it. Put it into download mode first: hold **BOOT**, press **RESET** briefly, let go of BOOT. After the installation press RESET once.
 
 ## Later updates
 
