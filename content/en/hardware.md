@@ -7,7 +7,7 @@ menus:
     weight: 20
 ---
 
-> **In development – as of December 2026.** The first light is built and in use: the first circuit board in the first print of the enclosure, with all three lamps, the e-ink sign and the battery level, on the stair railing since 15 December 2026. It is one unit: the battery life and the shutdown of an empty cell are not tested yet. If you have no light, a smart lamp in Home Assistant can stand in for it.
+> **In development – as of December 2026.** The first light is built and in use: the first circuit board in the first print of the enclosure, with all three lamps, the e-ink sign and the battery level, on the stair railing since 15 December 2026. A second one is running too. A charge lasts an estimated three to four weeks; measured so far is a worn cell, with twelve days. If you have no light, a smart lamp in Home Assistant can stand in for it.
 
 ## The light
 
@@ -57,8 +57,8 @@ With the alternative parts for stage 2 the wiring stays the same, only the board
 ## Roadmap
 
 1. **Breadboard prototype** – done: firmware, LEDs, e-ink and light sensor on USB, then battery operation on an 18650 cell.
-2. **Circuit board and enclosure v1** – the first light is built and in use. Next: measuring the battery life, more light for the light sensor, and a second print with what the first one showed.
-3. **Polish** – deep sleep, the web flasher and updates over the air are in. Open: the battery life over a full charge.
+2. **Circuit board and enclosure v1** – the first light is built and in use. Next: measuring the battery life on new cells, more light for the light sensor, and a second print with what the first one showed.
+3. **Polish** – deep sleep, the web flasher and updates over the air are in. The first full discharge took twelve days, on a worn cell; scaled to a good one that is three to four weeks.
 4. **Release** – the light is certified open source hardware since December 2026: [AT000010](https://certification.oshwa.org/at000010.html) in the directory of the Open Source Hardware Association.
 
 {{< oshwa alt="OSHWA certification mark: OSHW AT000010" >}}

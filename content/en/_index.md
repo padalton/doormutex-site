@@ -79,7 +79,7 @@ A small 1.54″ e-ink display below the light adds the small print: **absolute t
 
 *As of December 2026.* The software runs today and has releases: the hub with its web app, the Linux desktop companion, the KDE widget and the Stream Deck plugin. An Android app with home-screen widgets is in a closed test.
 
-The first light is built: the circuit board arrived in December 2026, went into its 3D-printed enclosure the same day and now hangs on the stair railing – see [Hardware]({{< relref "hardware" >}}). It is one unit and a first print: the battery life is not measured yet, and what the build showed goes into the next print. If you have no light yet, a smart lamp in Home Assistant can stand in for it.
+The first light is built: the circuit board arrived in December 2026, went into its 3D-printed enclosure the same day and now hangs on the stair railing – see [Hardware]({{< relref "hardware" >}}). A second one is in use as well. A charge lasts an estimated three to four weeks, and what the build showed goes into the next print. If you have no light yet, a smart lamp in Home Assistant can stand in for it.
 
 [Follow the project on GitHub](https://github.com/padalton/doormutex) – everything is [open source and open hardware]({{< relref "open-source" >}}).
 

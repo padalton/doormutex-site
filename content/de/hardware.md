@@ -7,7 +7,7 @@ menus:
     weight: 20
 ---
 
-> **In Entwicklung – Stand: Dezember 2026.** Die erste Ampel ist gebaut und in Betrieb: die erste Platine im ersten Druck des Gehäuses, mit allen drei Lampen, dem E-Ink-Schild und dem Akkustand, seit 15. Dezember 2026 am Stiegengeländer. Sie ist ein Einzelstück: Die Akkulaufzeit und das Abschalten bei leerer Zelle sind noch nicht getestet. Wer keine Ampel hat, kann eine smarte Lampe in Home Assistant einspringen lassen.
+> **In Entwicklung – Stand: Dezember 2026.** Die erste Ampel ist gebaut und in Betrieb: die erste Platine im ersten Druck des Gehäuses, mit allen drei Lampen, dem E-Ink-Schild und dem Akkustand, seit 15. Dezember 2026 am Stiegengeländer. Eine zweite läuft ebenfalls. Eine Akkuladung reicht geschätzt drei bis vier Wochen; gemessen ist bisher eine gealterte Zelle mit zwölf Tagen. Wer keine Ampel hat, kann eine smarte Lampe in Home Assistant einspringen lassen.
 
 ## Die Ampel
 
@@ -57,8 +57,8 @@ Mit den alternativen Teilen für Stufe 2 bleibt die Verdrahtung gleich, nur die 
 ## Fahrplan
 
 1. **Steckbrett-Prototyp** – erledigt: Firmware, LEDs, E-Ink und Lichtsensor über USB, danach Akkubetrieb mit einer 18650-Zelle.
-2. **Platine und Gehäuse v1** – die erste Ampel ist gebaut und in Betrieb. Als Nächstes: die Akkulaufzeit messen, mehr Licht für den Lichtsensor und ein zweiter Druck mit dem, was der erste gezeigt hat.
-3. **Feinschliff** – Tiefschlaf, Web-Flasher und drahtlose Updates sind da. Offen: die Akkulaufzeit über eine volle Ladung.
+2. **Platine und Gehäuse v1** – die erste Ampel ist gebaut und in Betrieb. Als Nächstes: die Akkulaufzeit mit neuen Zellen messen, mehr Licht für den Lichtsensor und ein zweiter Druck mit dem, was der erste gezeigt hat.
+3. **Feinschliff** – Tiefschlaf, Web-Flasher und drahtlose Updates sind da. Die erste volle Entladung dauerte zwölf Tage, mit einer gealterten Zelle; hochgerechnet auf eine gute sind es drei bis vier Wochen.
 4. **Release** – die Ampel ist seit Dezember 2026 zertifizierte Open-Source-Hardware: [AT000010](https://certification.oshwa.org/at000010.html) im Verzeichnis der Open Source Hardware Association.
 
 {{< oshwa alt="Zertifizierungszeichen der OSHWA: OSHW AT000010" >}}
