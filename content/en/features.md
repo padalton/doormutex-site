@@ -28,6 +28,7 @@ menus:
 {{< screenshot src="images/web-day.png" alt="The web app's day view: today as a coloured bar with green, yellow and red blocks and the same as a list" caption="Today's plan from calendar and working hours." >}}
 {{< screenshot src="images/web-settings.png" alt="The web app's settings: a light per kind of calendar event, the warning timing, the pomodoro colour, the language of the e-ink sign and a form to add a phone" caption="Settings: a light per kind of event, warning timing – and adding a phone, which only looks by default." >}}
 {{< screenshot src="images/widget-popup.png" alt="The KDE Plasma widget's popup: do not disturb until 14:00, camera in use, with override and pomodoro buttons" caption="KDE Plasma widget: state, reason, override and pomodoro." >}}
+{{< screenshot src="images/widget-and-light.jpg" alt="The light held in front of a screen with the KDE widget: both show green, the widget says Herein (come in) until Thu 08:00, the e-ink sign Come in until Thu 08:00" caption="The widget and the light: the same state on the screen and at the door." >}}
 {{< screenshot src="images/streamdeck-keys.png" alt="Six Stream Deck keys: the red lamp lit, yellow and green dark; the status &quot;Do not disturb until 09:28&quot;; a pomodoro tomato with 24:22 left; a small traffic light marked Auto" caption="Stream Deck in OpenDeck: the lamps, the status, a pomodoro and automatic." >}}
 {{< /gallery >}}
 
