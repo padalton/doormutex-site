@@ -25,7 +25,7 @@ disableKinds = ["taxonomy", "term", "rss"]
   # sets version and integrity from the release's checksums.txt.
   [params.firmware]
     base = "https://github.com/padalton/doormutex/releases/download"
-    version = "0.4.0"
+    version = "0.4.1"
     ewt = "10.5.2" # ESP Web Tools, in assets/vendor/esp-web-tools/<this>/
     # Three parts per board, so that a light keeps its settings (NVS, between
     # the first two) unless the user asks to erase it. The offsets are the
@@ -37,10 +37,10 @@ disableKinds = ["taxonomy", "term", "rss"]
       app = 0x20000     # doormutex-firmware-<board>.bin
     [params.firmware.integrity]
       "doormutex-firmware-otadata.bin" = "sha256-fSx6xIiL/XXNX1bo1h9pWVEhGDr8gVVsh2cy/TeCxi8="
-      "doormutex-firmware-pcb-v1-boot.bin" = "sha256-1xUw57/wbhPkDzNfX9CzWFp0bYAit47IM6XCBXQQsk0="
-      "doormutex-firmware-pcb-v1.bin" = "sha256-uTyd02kbZyjUCQiBh+gMe8XHz7ufqpky2aqA/yhWtNg="
-      "doormutex-firmware-devkit-boot.bin" = "sha256-X8RNnUrIhlzFLA6QvAQmkukSHtMHmVFUTTjhu7uO2rc="
-      "doormutex-firmware-devkit.bin" = "sha256-Hl2tY/f08u2aj/HwCAKJ73VipPGzsjQBQjI2+lupcHY="
+      "doormutex-firmware-pcb-v1-boot.bin" = "sha256-oS+s1Bu9rtfAiGI29pFTVmznSEVmhtR1KyO1NlBCe6U="
+      "doormutex-firmware-pcb-v1.bin" = "sha256-iQRw2w6BAQli6nQxifooFzVFXiQxQKnic0jE6uzHL0k="
+      "doormutex-firmware-devkit-boot.bin" = "sha256-VH5XmZmzzizvG7Zifn/qSJZQHOyraLpdV4hVKcmr02I="
+      "doormutex-firmware-devkit.bin" = "sha256-QgEy8DEN1QK/SLjl42Qvb0N0ufK2+G33rgTjFIfP/3s="
 
 [languages]
   [languages.en]
